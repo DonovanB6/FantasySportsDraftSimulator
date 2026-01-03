@@ -1,0 +1,67 @@
+<div class="player-list">
+  <div class="filters">
+    <input
+      type="text"
+      placeholder="Search players..."
+      [(ngModel)]="searchTerm"
+      class="search-input">
+    <select [(ngModel)]="positionFilter" class="position-select">
+      <option value="">All Positions</option>
+      <option *ngFor="let pos of positions" [value]="pos">{{ pos }}</option>
+    </select>
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th (click)="sort('name')" class="sortable">
+            Player{{ getSortIcon('name') }}
+          </th>
+          <th (click)="sort('position')" class="sortable">
+            Pos{{ getSortIcon('position') }}
+          </th>
+          <th (click)="sort('ppg')" class="sortable num">
+            PPG{{ getSortIcon('ppg') }}
+          </th>
+          <th (click)="sort('apg')" class="sortable num">
+            APG{{ getSortIcon('apg') }}
+          </th>
+          <th (click)="sort('rpg')" class="sortable num">
+            RPG{{ getSortIcon('rpg') }}
+          </th>
+          <th (click)="sort('fantasyScore')" class="sortable num">
+            Score{{ getSortIcon('fantasyScore') }}
+          </th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let player of filteredPlayers; let i = index"
+            [class.even]="i % 2 === 0">
+          <td class="player-name">
+            <span class="name">{{ player.name }}</span>
+            <span class="team">{{ player.teamName }}</span>
+          </td>
+          <td class="position">{{ player.position }}</td>
+          <td class="num">{{ player.ppg }}</td>
+          <td class="num">{{ player.apg }}</td>
+          <td class="num">{{ player.rpg }}</td>
+          <td class="num score">{{ player.fantasyScore }}</td>
+          <td class="action">
+            <button
+              class="draft-btn"
+              (click)="selectPlayer(player)"
+              [disabled]="!isUserTurn || makingPick">
+              {{ makingPick ? '...' : 'Draft' }}
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="player-count">
+    Showing {{ filteredPlayers.length }} of {{ players.length }} players
+  </div>
+</div>

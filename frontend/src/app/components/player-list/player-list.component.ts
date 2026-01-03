@@ -1,0 +1,77 @@
+import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Player, Position } from '../../models/player.model';
+
+@Component({
+  selector: 'app-player-list',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: './player-list.component.html',
+  styleUrl: './player-list.component.scss'
+})
+export class PlayerListComponent {
+  @Input() players: Player[] = [];
+  @Input() isUserTurn = false;
+  @Input() makingPick = false;
+  @Output() playerSelected = new EventEmitter<Player>();
+
+  searchTerm = '';
+  positionFilter: Position | '' = '';
+  sortColumn: keyof Player = 'fantasyScore';
+  sortDirection: 'asc' | 'desc' = 'desc';
+
+  positions: Position[] = ['PG', 'SG', 'SF', 'PF', 'C', 'G', 'F', 'GF', 'FC'];
+
+  get filteredPlayers(): Player[] {
+    let result = [...this.players];
+
+    if (this.searchTerm) {
+      const term = this.searchTerm.toLowerCase();
+      result = result.filter(p =>
+        p.name.toLowerCase().includes(term) ||
+        p.teamName?.toLowerCase().includes(term)
+      );
+    }
+
+    if (this.positionFilter) {
+      result = result.filter(p => p.position === this.positionFilter);
+    }
+
+    result.sort((a, b) => {
+      const aVal = a[this.sortColumn];
+      const bVal = b[this.sortColumn];
+      if (typeof aVal === 'number' && typeof bVal === 'number') {
+        return this.sortDirection === 'asc' ? aVal - bVal : bVal - aVal;
+      }
+      if (typeof aVal === 'string' && typeof bVal === 'string') {
+        return this.sortDirection === 'asc'
+          ? aVal.localeCompare(bVal)
+          : bVal.localeCompare(aVal);
+      }
+      return 0;
+    });
+
+    return result;
+  }
+
+  sort(column: keyof Player): void {
+    if (this.sortColumn === column) {
+      this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
+    } else {
+      this.sortColumn = column;
+      this.sortDirection = 'desc';
+    }
+  }
+
+  getSortIcon(column: keyof Player): string {
+    if (this.sortColumn !== column) return '';
+    return this.sortDirection === 'asc' ? ' ▲' : ' ▼';
+  }
+
+  selectPlayer(player: Player): void {
+    if (this.isUserTurn && !this.makingPick) {
+      this.playerSelected.emit(player);
+    }
+  }
+}

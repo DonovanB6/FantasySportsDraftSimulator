@@ -1,0 +1,63 @@
+<div class="results-container" *ngIf="!loading && draft">
+  <header class="results-header">
+    <h1>Draft Complete!</h1>
+    <p>Here are the final results</p>
+  </header>
+
+  <div class="standings">
+    <h2>Final Standings</h2>
+    <div class="standings-list">
+      <div *ngFor="let team of sortedTeams; let i = index"
+           class="standing-card"
+           [class.winner]="i === 0"
+           [class.user]="team.isUser">
+        <div class="placement">{{ i + 1 }}{{ getPlacementSuffix(i + 1) }}</div>
+        <div class="team-info">
+          <span class="team-name">{{ team.teamName }}</span>
+          <span class="team-score">{{ team.totalFantasyScore | number:'1.1-1' }} pts</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="all-rosters">
+    <h2>All Team Rosters</h2>
+    <div class="rosters-grid">
+      <div *ngFor="let team of draft.teams" class="roster-card" [class.user]="team.isUser">
+        <div class="roster-header">
+          <h3>{{ team.teamName }}</h3>
+          <span class="score">{{ team.totalFantasyScore | number:'1.1-1' }} pts</span>
+        </div>
+        <table class="roster-table">
+          <thead>
+            <tr>
+              <th>Slot</th>
+              <th>Player</th>
+              <th>Pos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let spot of team.roster" [class.empty]="!spot.playerId">
+              <td class="slot">{{ spot.slot.startsWith('BE') ? 'BENCH' : spot.slot }}</td>
+              <td class="player">{{ spot.playerName || '-' }}</td>
+              <td class="pos">{{ spot.playerPosition || '-' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn-primary" (click)="startNewDraft()">Start New Draft</button>
+  </div>
+</div>
+
+<div class="loading" *ngIf="loading">
+  <p>Loading results...</p>
+</div>
+
+<div class="error" *ngIf="error">
+  <p>{{ error }}</p>
+  <button (click)="startNewDraft()">Go Home</button>
+</div>

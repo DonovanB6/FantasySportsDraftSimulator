@@ -1,0 +1,142 @@
+.player-list {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.filters {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+.search-input {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.9rem;
+
+  &:focus {
+    outline: none;
+    border-color: #4361ee;
+  }
+}
+
+.position-select {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  min-width: 120px;
+}
+
+.table-container {
+  flex: 1;
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  font-size: 0.9rem;
+}
+
+thead {
+  position: sticky;
+  top: 0;
+  background: #f8f9fa;
+  z-index: 1;
+}
+
+th {
+  padding: 0.75rem;
+  font-weight: 600;
+  color: #666;
+  border-bottom: 2px solid #eee;
+
+  &.sortable {
+    cursor: pointer;
+    user-select: none;
+
+    &:hover {
+      color: #4361ee;
+    }
+  }
+
+  &.num {
+    text-align: right;
+  }
+}
+
+td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #f0f0f0;
+
+  &.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &.score {
+    font-weight: 600;
+    color: #4361ee;
+  }
+}
+
+tr.even {
+  background: #fafafa;
+}
+
+tr:hover {
+  background: #f0f4ff;
+}
+
+.player-name {
+  .name {
+    display: block;
+    font-weight: 500;
+  }
+
+  .team {
+    display: block;
+    font-size: 0.8rem;
+    color: #888;
+  }
+}
+
+.position {
+  font-weight: 500;
+  color: #666;
+}
+
+.action {
+  text-align: right;
+}
+
+.draft-btn {
+  background: #4361ee;
+  color: white;
+  border: none;
+  padding: 0.4rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &:hover:not(:disabled) {
+    background: #3a56d4;
+  }
+
+  &:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+  }
+}
+
+.player-count {
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  color: #888;
+  border-top: 1px solid #eee;
+}

@@ -1,0 +1,86 @@
+.draft-ticker {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-left: auto;
+}
+
+.pick-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+
+  .round {
+    font-weight: 600;
+  }
+
+  .separator {
+    opacity: 0.5;
+  }
+}
+
+.turn-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+
+  &.user-turn {
+    background: #4361ee;
+    animation: glow 1.5s infinite alternate;
+  }
+
+  .your-pick {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: white;
+  }
+
+  .hint {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .team-name {
+    font-weight: 600;
+    color: white;
+  }
+
+  .waiting {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.7);
+  }
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 10px rgba(67, 97, 238, 0.5);
+  }
+  to {
+    box-shadow: 0 0 20px rgba(67, 97, 238, 0.8);
+  }
+}
+
+.auto-pick-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

@@ -1,0 +1,1 @@
+The filters dont work in the frontend, particularly the search, please place an artificial pause for the ai selections to make it feel more realistic. Add a timer of two minutes for the user selection, if the user does not select anything pick the best player available for the users team.

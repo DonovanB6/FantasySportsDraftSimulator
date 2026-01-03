@@ -1,0 +1,46 @@
+<div class="team-roster">
+  <div class="roster-header">
+    <h3>{{ team.teamName }}</h3>
+    <span class="total-score">{{ team.totalFantasyScore | number:'1.1-1' }} pts</span>
+  </div>
+
+  <div class="roster-section">
+    <h4>Starting Lineup</h4>
+    <div class="roster-slots">
+      <div *ngFor="let slot of startingSlots"
+           class="roster-slot"
+           [class.filled]="getPlayerForSlot(slot)?.playerId">
+        <span class="slot-label">{{ getSlotLabel(slot) }}</span>
+        <div class="slot-content" *ngIf="getPlayerForSlot(slot) as spot">
+          <ng-container *ngIf="spot.playerId; else emptySlot">
+            <span class="player-name">{{ spot.playerName }}</span>
+            <span class="player-pos">{{ spot.playerPosition }}</span>
+          </ng-container>
+          <ng-template #emptySlot>
+            <span class="empty">Empty</span>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="roster-section">
+    <h4>Bench</h4>
+    <div class="roster-slots">
+      <div *ngFor="let slot of benchSlots"
+           class="roster-slot bench"
+           [class.filled]="getPlayerForSlot(slot)?.playerId">
+        <span class="slot-label">{{ getSlotLabel(slot) }}</span>
+        <div class="slot-content" *ngIf="getPlayerForSlot(slot) as spot">
+          <ng-container *ngIf="spot.playerId; else emptyBench">
+            <span class="player-name">{{ spot.playerName }}</span>
+            <span class="player-pos">{{ spot.playerPosition }}</span>
+          </ng-container>
+          <ng-template #emptyBench>
+            <span class="empty">Empty</span>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

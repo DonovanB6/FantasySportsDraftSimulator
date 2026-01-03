@@ -1,0 +1,36 @@
+<div class="draft-board">
+  <h3>Draft Board</h3>
+  <div class="board-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th class="round-col">Rd</th>
+          <th *ngFor="let team of teams; let i = index" class="team-col">
+            {{ team.isUser ? 'You' : 'CPU ' + i }}
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let round of rounds">
+          <td class="round-num">{{ round }}</td>
+          <td *ngFor="let team of teams; let teamIndex = index"
+              class="pick-cell"
+              [class.current]="getPickForCell(round, teamIndex)?.overallPick === currentPick"
+              [class.picked]="getPickForCell(round, teamIndex)?.playerId"
+              [class.user-team]="team.isUser">
+            <ng-container *ngIf="getPickForCell(round, teamIndex) as pick">
+              <div class="pick-content" *ngIf="pick.playerId; else emptyPick">
+                <span class="pick-number">{{ pick.overallPick }}</span>
+                <span class="player-name">{{ pick.playerName }}</span>
+                <span class="player-pos">{{ pick.playerPosition }}</span>
+              </div>
+              <ng-template #emptyPick>
+                <span class="pick-number pending">{{ pick.overallPick }}</span>
+              </ng-template>
+            </ng-container>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

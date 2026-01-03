@@ -1,0 +1,72 @@
+<div class="home-container">
+  <header class="header">
+    <h1>NBA Fantasy Draft Simulator</h1>
+    <p>Compete against 3 computer opponents in a snake draft</p>
+  </header>
+
+  <section class="new-draft-section">
+    <h2>Start New Draft</h2>
+    <div class="draft-options">
+      <label for="position">Select Your Draft Position:</label>
+      <select id="position" [(ngModel)]="selectedPosition">
+        <option [value]="0">1st Pick</option>
+        <option [value]="1">2nd Pick</option>
+        <option [value]="2">3rd Pick</option>
+        <option [value]="3">4th Pick</option>
+      </select>
+      <button
+        class="btn-primary"
+        (click)="startNewDraft()"
+        [disabled]="loading">
+        {{ loading ? 'Starting...' : 'Start Draft' }}
+      </button>
+    </div>
+    <p class="error" *ngIf="error">{{ error }}</p>
+  </section>
+
+  <section class="saved-drafts-section" *ngIf="drafts.length > 0">
+    <h2>Saved Drafts</h2>
+    <div class="drafts-list">
+      <div
+        class="draft-card"
+        *ngFor="let draft of drafts"
+        (click)="draft.status === 'completed' ? viewResults(draft.id) : resumeDraft(draft.id)">
+        <div class="draft-info">
+          <span class="draft-date">{{ formatDate(draft.createdAt) }}</span>
+          <span class="draft-status" [class.completed]="draft.status === 'completed'">
+            {{ draft.status === 'completed' ? 'Completed' : 'Pick ' + draft.currentPick + ' of 52' }}
+          </span>
+        </div>
+        <div class="draft-actions">
+          <button class="btn-secondary" *ngIf="draft.status !== 'completed'">
+            Resume
+          </button>
+          <button class="btn-secondary" *ngIf="draft.status === 'completed'">
+            View Results
+          </button>
+          <button class="btn-danger" (click)="deleteDraft(draft.id, $event)">
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="info-section">
+    <h2>How It Works</h2>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Snake Draft</h3>
+        <p>Draft order reverses each round. Pick 1st in round 1, pick last in round 2.</p>
+      </div>
+      <div class="info-card">
+        <h3>13 Rounds</h3>
+        <p>Build your roster: PG, SG, SF, PF, C, G, F, UTIL + 5 bench spots.</p>
+      </div>
+      <div class="info-card">
+        <h3>AI Opponents</h3>
+        <p>Computer drafts based on PPG + APG + RPG, prioritizing position needs.</p>
+      </div>
+    </div>
+  </section>
+</div>

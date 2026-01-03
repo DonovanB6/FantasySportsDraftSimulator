@@ -1,0 +1,100 @@
+.team-roster {
+  padding: 1rem;
+}
+
+.roster-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #4361ee;
+
+  h3 {
+    margin: 0;
+    color: #1a1a2e;
+  }
+
+  .total-score {
+    font-weight: 600;
+    color: #4361ee;
+    font-size: 1.1rem;
+  }
+}
+
+.roster-section {
+  margin-bottom: 1.5rem;
+
+  h4 {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+.roster-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.roster-slot {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: #f8f9fa;
+  border-radius: 6px;
+  border-left: 3px solid #ddd;
+  transition: all 0.2s;
+
+  &.filled {
+    background: #e3f2fd;
+    border-left-color: #4361ee;
+  }
+
+  &.bench {
+    background: #fafafa;
+
+    &.filled {
+      background: #f0f4ff;
+      border-left-color: #7c8aee;
+    }
+  }
+}
+
+.slot-label {
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: #666;
+  min-width: 45px;
+}
+
+.slot-content {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.player-name {
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.player-pos {
+  font-size: 0.75rem;
+  color: #666;
+  background: #e0e0e0;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.empty {
+  font-size: 0.85rem;
+  color: #aaa;
+  font-style: italic;
+}

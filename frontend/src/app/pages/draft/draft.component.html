@@ -1,0 +1,50 @@
+<div class="draft-container" *ngIf="!loading && draft">
+  <header class="draft-header">
+    <button class="btn-back" (click)="goHome()">&larr; Home</button>
+    <h1>NBA Fantasy Draft</h1>
+    <app-draft-ticker
+      [currentPick]="draft.currentPick"
+      [totalPicks]="draft.picks.length"
+      [currentTeamIndex]="currentTeamIndex"
+      [isUserTurn]="isUserTurn"
+      [teams]="draft.teams"
+      [makingPick]="makingPick"
+      (autoPick)="onAutoPick()">
+    </app-draft-ticker>
+  </header>
+
+  <div class="draft-content">
+    <aside class="roster-panel">
+      <app-team-roster
+        *ngIf="userTeam"
+        [team]="userTeam">
+      </app-team-roster>
+    </aside>
+
+    <main class="main-panel">
+      <app-player-list
+        [players]="availablePlayers"
+        [isUserTurn]="isUserTurn"
+        [makingPick]="makingPick"
+        (playerSelected)="onPlayerSelect($event)">
+      </app-player-list>
+    </main>
+
+    <aside class="board-panel">
+      <app-draft-board
+        [picks]="draft.picks"
+        [teams]="draft.teams"
+        [currentPick]="draft.currentPick">
+      </app-draft-board>
+    </aside>
+  </div>
+</div>
+
+<div class="loading" *ngIf="loading">
+  <p>Loading draft...</p>
+</div>
+
+<div class="error" *ngIf="error">
+  <p>{{ error }}</p>
+  <button (click)="goHome()">Go Home</button>
+</div>

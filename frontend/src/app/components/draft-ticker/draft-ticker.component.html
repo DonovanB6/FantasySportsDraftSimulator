@@ -1,0 +1,26 @@
+<div class="draft-ticker">
+  <div class="pick-info">
+    <span class="round">Round {{ currentRound }}</span>
+    <span class="separator">|</span>
+    <span class="pick">Pick {{ currentPick }} of {{ totalPicks }}</span>
+  </div>
+
+  <div class="turn-info" [class.user-turn]="isUserTurn">
+    <ng-container *ngIf="isUserTurn; else computerTurn">
+      <span class="your-pick">Your Pick!</span>
+      <span class="hint">Select a player from the list</span>
+    </ng-container>
+    <ng-template #computerTurn>
+      <span class="team-name">{{ currentTeamName }}</span>
+      <span class="waiting">is on the clock</span>
+    </ng-template>
+  </div>
+
+  <button
+    class="auto-pick-btn"
+    (click)="onAutoPick()"
+    [disabled]="!isUserTurn || makingPick"
+    *ngIf="isUserTurn">
+    {{ makingPick ? 'Picking...' : 'Auto Pick' }}
+  </button>
+</div>
