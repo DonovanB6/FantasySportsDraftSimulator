@@ -1,0 +1,675 @@
+{
+  "id": "f06efb45-5257-4574-aa61-c87dd737d175",
+  "status": "in_progress",
+  "settings": {
+    "numTeams": 4,
+    "rosterSize": 13,
+    "userTeamIndex": 0
+  },
+  "currentPick": 1,
+  "draftOrder": [
+    0,
+    1,
+    2,
+    3,
+    3,
+    2,
+    1,
+    0,
+    0,
+    1,
+    2,
+    3,
+    3,
+    2,
+    1,
+    0,
+    0,
+    1,
+    2,
+    3,
+    3,
+    2,
+    1,
+    0,
+    0,
+    1,
+    2,
+    3,
+    3,
+    2,
+    1,
+    0,
+    0,
+    1,
+    2,
+    3,
+    3,
+    2,
+    1,
+    0,
+    0,
+    1,
+    2,
+    3,
+    3,
+    2,
+    1,
+    0,
+    0,
+    1,
+    2,
+    3
+  ],
+  "picks": [
+    {
+      "round": 1,
+      "pickInRound": 1,
+      "overallPick": 1,
+      "teamIndex": 0,
+      "playerId": null
+    },
+    {
+      "round": 1,
+      "pickInRound": 2,
+      "overallPick": 2,
+      "teamIndex": 1,
+      "playerId": null
+    },
+    {
+      "round": 1,
+      "pickInRound": 3,
+      "overallPick": 3,
+      "teamIndex": 2,
+      "playerId": null
+    },
+    {
+      "round": 1,
+      "pickInRound": 4,
+      "overallPick": 4,
+      "teamIndex": 3,
+      "playerId": null
+    },
+    {
+      "round": 2,
+      "pickInRound": 1,
+      "overallPick": 5,
+      "teamIndex": 3,
+      "playerId": null
+    },
+    {
+      "round": 2,
+      "pickInRound": 2,
+      "overallPick": 6,
+      "teamIndex": 2,
+      "playerId": null
+    },
+    {
+      "round": 2,
+      "pickInRound": 3,
+      "overallPick": 7,
+      "teamIndex": 1,
+      "playerId": null
+    },
+    {
+      "round": 2,
+      "pickInRound": 4,
+      "overallPick": 8,
+      "teamIndex": 0,
+      "playerId": null
+    },
+    {
+      "round": 3,
+      "pickInRound": 1,
+      "overallPick": 9,
+      "teamIndex": 0,
+      "playerId": null
+    },
+    {
+      "round": 3,
+      "pickInRound": 2,
+      "overallPick": 10,
+      "teamIndex": 1,
+      "playerId": null
+    },
+    {
+      "round": 3,
+      "pickInRound": 3,
+      "overallPick": 11,
+      "teamIndex": 2,
+      "playerId": null
+    },
+    {
+      "round": 3,
+      "pickInRound": 4,
+      "overallPick": 12,
+      "teamIndex": 3,
+      "playerId": null
+    },
+    {
+      "round": 4,
+      "pickInRound": 1,
+      "overallPick": 13,
+      "teamIndex": 3,
+      "playerId": null
+    },
+    {
+      "round": 4,
+      "pickInRound": 2,
+      "overallPick": 14,
+      "teamIndex": 2,
+      "playerId": null
+    },
+    {
+      "round": 4,
+      "pickInRound": 3,
+      "overallPick": 15,
+      "teamIndex": 1,
+      "playerId": null
+    },
+    {
+      "round": 4,
+      "pickInRound": 4,
+      "overallPick": 16,
+      "teamIndex": 0,
+      "playerId": null
+    },
+    {
+      "round": 5,
+      "pickInRound": 1,
+      "overallPick": 17,
+      "teamIndex": 0,
+      "playerId": null
+    },
+    {
+      "round": 5,
+      "pickInRound": 2,
+      "overallPick": 18,
+      "teamIndex": 1,
+      "playerId": null
+    },
+    {
+      "round": 5,
+      "pickInRound": 3,
+      "overallPick": 19,
+      "teamIndex": 2,
+      "playerId": null
+    },
+    {
+      "round": 5,
+      "pickInRound": 4,
+      "overallPick": 20,
+      "teamIndex": 3,
+      "playerId": null
+    },
+    {
+      "round": 6,
+      "pickInRound": 1,
+      "overallPick": 21,
+      "teamIndex": 3,
+      "playerId": null
+    },
+    {
+      "round": 6,
+      "pickInRound": 2,
+      "overallPick": 22,
+      "teamIndex": 2,
+      "playerId": null
+    },
+    {
+      "round": 6,
+      "pickInRound": 3,
+      "overallPick": 23,
+      "teamIndex": 1,
+      "playerId": null
+    },
+    {
+      "round": 6,
+      "pickInRound": 4,
+      "overallPick": 24,
+      "teamIndex": 0,
+      "playerId": null
+    },
+    {
+      "round": 7,
+      "pickInRound": 1,
+      "overallPick": 25,
+      "teamIndex": 0,
+      "playerId": null
+    },
+    {
+      "round": 7,
+      "pickInRound": 2,
+      "overallPick": 26,
+      "teamIndex": 1,
+      "playerId": null
+    },
+    {
+      "round": 7,
+      "pickInRound": 3,
+      "overallPick": 27,
+      "teamIndex": 2,
+      "playerId": null
+    },
+    {
+      "round": 7,
+      "pickInRound": 4,
+      "overallPick": 28,
+      "teamIndex": 3,
+      "playerId": null
+    },
+    {
+      "round": 8,
+      "pickInRound": 1,
+      "overallPick": 29,
+      "teamIndex": 3,
+      "playerId": null
+    },
+    {
+      "round": 8,
+      "pickInRound": 2,
+      "overallPick": 30,
+      "teamIndex": 2,
+      "playerId": null
+    },
+    {
+      "round": 8,
+      "pickInRound": 3,
+      "overallPick": 31,
+      "teamIndex": 1,
+      "playerId": null
+    },
+    {
+      "round": 8,
+      "pickInRound": 4,
+      "overallPick": 32,
+      "teamIndex": 0,
+      "playerId": null
+    },
+    {
+      "round": 9,
+      "pickInRound": 1,
+      "overallPick": 33,
+      "teamIndex": 0,
+      "playerId": null
+    },
+    {
+      "round": 9,
+      "pickInRound": 2,
+      "overallPick": 34,
+      "teamIndex": 1,
+      "playerId": null
+    },
+    {
+      "round": 9,
+      "pickInRound": 3,
+      "overallPick": 35,
+      "teamIndex": 2,
+      "playerId": null
+    },
+    {
+      "round": 9,
+      "pickInRound": 4,
+      "overallPick": 36,
+      "teamIndex": 3,
+      "playerId": null
+    },
+    {
+      "round": 10,
+      "pickInRound": 1,
+      "overallPick": 37,
+      "teamIndex": 3,
+      "playerId": null
+    },
+    {
+      "round": 10,
+      "pickInRound": 2,
+      "overallPick": 38,
+      "teamIndex": 2,
+      "playerId": null
+    },
+    {
+      "round": 10,
+      "pickInRound": 3,
+      "overallPick": 39,
+      "teamIndex": 1,
+      "playerId": null
+    },
+    {
+      "round": 10,
+      "pickInRound": 4,
+      "overallPick": 40,
+      "teamIndex": 0,
+      "playerId": null
+    },
+    {
+      "round": 11,
+      "pickInRound": 1,
+      "overallPick": 41,
+      "teamIndex": 0,
+      "playerId": null
+    },
+    {
+      "round": 11,
+      "pickInRound": 2,
+      "overallPick": 42,
+      "teamIndex": 1,
+      "playerId": null
+    },
+    {
+      "round": 11,
+      "pickInRound": 3,
+      "overallPick": 43,
+      "teamIndex": 2,
+      "playerId": null
+    },
+    {
+      "round": 11,
+      "pickInRound": 4,
+      "overallPick": 44,
+      "teamIndex": 3,
+      "playerId": null
+    },
+    {
+      "round": 12,
+      "pickInRound": 1,
+      "overallPick": 45,
+      "teamIndex": 3,
+      "playerId": null
+    },
+    {
+      "round": 12,
+      "pickInRound": 2,
+      "overallPick": 46,
+      "teamIndex": 2,
+      "playerId": null
+    },
+    {
+      "round": 12,
+      "pickInRound": 3,
+      "overallPick": 47,
+      "teamIndex": 1,
+      "playerId": null
+    },
+    {
+      "round": 12,
+      "pickInRound": 4,
+      "overallPick": 48,
+      "teamIndex": 0,
+      "playerId": null
+    },
+    {
+      "round": 13,
+      "pickInRound": 1,
+      "overallPick": 49,
+      "teamIndex": 0,
+      "playerId": null
+    },
+    {
+      "round": 13,
+      "pickInRound": 2,
+      "overallPick": 50,
+      "teamIndex": 1,
+      "playerId": null
+    },
+    {
+      "round": 13,
+      "pickInRound": 3,
+      "overallPick": 51,
+      "teamIndex": 2,
+      "playerId": null
+    },
+    {
+      "round": 13,
+      "pickInRound": 4,
+      "overallPick": 52,
+      "teamIndex": 3,
+      "playerId": null
+    }
+  ],
+  "teams": [
+    {
+      "teamIndex": 0,
+      "teamName": "Your Team",
+      "isUser": true,
+      "roster": [
+        {
+          "slot": "PG",
+          "playerId": null
+        },
+        {
+          "slot": "SG",
+          "playerId": null
+        },
+        {
+          "slot": "SF",
+          "playerId": null
+        },
+        {
+          "slot": "PF",
+          "playerId": null
+        },
+        {
+          "slot": "C",
+          "playerId": null
+        },
+        {
+          "slot": "G",
+          "playerId": null
+        },
+        {
+          "slot": "F",
+          "playerId": null
+        },
+        {
+          "slot": "UTIL",
+          "playerId": null
+        },
+        {
+          "slot": "BE1",
+          "playerId": null
+        },
+        {
+          "slot": "BE2",
+          "playerId": null
+        },
+        {
+          "slot": "BE3",
+          "playerId": null
+        },
+        {
+          "slot": "BE4",
+          "playerId": null
+        },
+        {
+          "slot": "BE5",
+          "playerId": null
+        }
+      ],
+      "totalFantasyScore": 0
+    },
+    {
+      "teamIndex": 1,
+      "teamName": "Computer 1",
+      "isUser": false,
+      "roster": [
+        {
+          "slot": "PG",
+          "playerId": null
+        },
+        {
+          "slot": "SG",
+          "playerId": null
+        },
+        {
+          "slot": "SF",
+          "playerId": null
+        },
+        {
+          "slot": "PF",
+          "playerId": null
+        },
+        {
+          "slot": "C",
+          "playerId": null
+        },
+        {
+          "slot": "G",
+          "playerId": null
+        },
+        {
+          "slot": "F",
+          "playerId": null
+        },
+        {
+          "slot": "UTIL",
+          "playerId": null
+        },
+        {
+          "slot": "BE1",
+          "playerId": null
+        },
+        {
+          "slot": "BE2",
+          "playerId": null
+        },
+        {
+          "slot": "BE3",
+          "playerId": null
+        },
+        {
+          "slot": "BE4",
+          "playerId": null
+        },
+        {
+          "slot": "BE5",
+          "playerId": null
+        }
+      ],
+      "totalFantasyScore": 0
+    },
+    {
+      "teamIndex": 2,
+      "teamName": "Computer 2",
+      "isUser": false,
+      "roster": [
+        {
+          "slot": "PG",
+          "playerId": null
+        },
+        {
+          "slot": "SG",
+          "playerId": null
+        },
+        {
+          "slot": "SF",
+          "playerId": null
+        },
+        {
+          "slot": "PF",
+          "playerId": null
+        },
+        {
+          "slot": "C",
+          "playerId": null
+        },
+        {
+          "slot": "G",
+          "playerId": null
+        },
+        {
+          "slot": "F",
+          "playerId": null
+        },
+        {
+          "slot": "UTIL",
+          "playerId": null
+        },
+        {
+          "slot": "BE1",
+          "playerId": null
+        },
+        {
+          "slot": "BE2",
+          "playerId": null
+        },
+        {
+          "slot": "BE3",
+          "playerId": null
+        },
+        {
+          "slot": "BE4",
+          "playerId": null
+        },
+        {
+          "slot": "BE5",
+          "playerId": null
+        }
+      ],
+      "totalFantasyScore": 0
+    },
+    {
+      "teamIndex": 3,
+      "teamName": "Computer 3",
+      "isUser": false,
+      "roster": [
+        {
+          "slot": "PG",
+          "playerId": null
+        },
+        {
+          "slot": "SG",
+          "playerId": null
+        },
+        {
+          "slot": "SF",
+          "playerId": null
+        },
+        {
+          "slot": "PF",
+          "playerId": null
+        },
+        {
+          "slot": "C",
+          "playerId": null
+        },
+        {
+          "slot": "G",
+          "playerId": null
+        },
+        {
+          "slot": "F",
+          "playerId": null
+        },
+        {
+          "slot": "UTIL",
+          "playerId": null
+        },
+        {
+          "slot": "BE1",
+          "playerId": null
+        },
+        {
+          "slot": "BE2",
+          "playerId": null
+        },
+        {
+          "slot": "BE3",
+          "playerId": null
+        },
+        {
+          "slot": "BE4",
+          "playerId": null
+        },
+        {
+          "slot": "BE5",
+          "playerId": null
+        }
+      ],
+      "totalFantasyScore": 0
+    }
+  ],
+  "draftedPlayerIds": [],
+  "createdAt": "2026-01-04T20:31:03.650Z",
+  "updatedAt": "2026-01-04T20:31:03.650Z"
+}

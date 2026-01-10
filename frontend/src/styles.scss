@@ -1,29 +1,179 @@
-* {
+// ═══════════════════════════════════════════════════════════════════════════
+// PRIME TIME DRAFT NIGHT — Global Design System
+// A premium broadcast aesthetic for the NBA Fantasy Draft Simulator
+// ═══════════════════════════════════════════════════════════════════════════
+
+// ─────────────────────────────────────────────────────────────────────────────
+// CSS Custom Properties (Design Tokens)
+// ─────────────────────────────────────────────────────────────────────────────
+
+:root {
+  // Core Palette — Dark, cinematic, luxurious
+  --color-void: #0a0a0f;
+  --color-night: #12121a;
+  --color-surface: #1a1a24;
+  --color-elevated: #242430;
+  --color-border: #2a2a38;
+  --color-border-light: #3a3a4a;
+
+  // Text Hierarchy
+  --color-text-primary: #f0f0f5;
+  --color-text-secondary: #a0a0b0;
+  --color-text-muted: #6a6a7a;
+
+  // Accent Colors — Gold for prestige, Cyan for action
+  --color-gold: #d4a544;
+  --color-gold-bright: #f0c060;
+  --color-gold-dim: #a07830;
+  --color-cyan: #00d4ff;
+  --color-cyan-dim: #0099bb;
+  --color-cyan-glow: rgba(0, 212, 255, 0.3);
+
+  // Status Colors
+  --color-success: #22c55e;
+  --color-warning: #eab308;
+  --color-danger: #ef4444;
+
+  // Team Colors (for visual differentiation)
+  --team-user: var(--color-cyan);
+  --team-1: #ff6b6b;
+  --team-2: #4ecdc4;
+  --team-3: #ffe66d;
+  --team-4: #c792ea;
+
+  // Typography
+  --font-display: 'Bebas Neue', Impact, sans-serif;
+  --font-heading: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Barlow', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  // Spacing Scale
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+
+  // Border Radius
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  // Shadows & Effects
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --shadow-glow-gold: 0 0 20px rgba(212, 165, 68, 0.3);
+  --shadow-glow-cyan: 0 0 20px rgba(0, 212, 255, 0.3);
+
+  // Glass Effects
+  --glass-bg: rgba(26, 26, 36, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-blur: blur(12px);
+
+  // Transitions
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+  --transition-spring: 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// CSS Reset & Base Styles
+// ─────────────────────────────────────────────────────────────────────────────
+
+*, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-  background: #f5f7fa;
-  min-height: 100vh;
-  color: #333;
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
 }
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  background: var(--color-void);
+  min-height: 100vh;
+
+  // Subtle noise texture overlay
+  &::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  // Court-inspired gradient background
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(212, 165, 68, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(0, 212, 255, 0.05) 0%, transparent 40%),
+    linear-gradient(180deg, var(--color-void) 0%, var(--color-night) 100%);
+  background-attachment: fixed;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Typography
+// ─────────────────────────────────────────────────────────────────────────────
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+  letter-spacing: 0.02em;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Links & Interactive Elements
+// ─────────────────────────────────────────────────────────────────────────────
 
 a {
-  color: #4361ee;
+  color: var(--color-cyan);
   text-decoration: none;
-}
+  transition: color var(--transition-fast);
 
-a:hover {
-  text-decoration: underline;
+  &:hover {
+    color: var(--color-gold-bright);
+  }
 }
 
 button {
   cursor: pointer;
-  font-family: inherit;
+  font-family: var(--font-body);
+  font-weight: 600;
+  border: none;
+  outline: none;
+  transition: all var(--transition-base);
+
+  &:focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 2px;
+  }
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Table Base Styles
+// ─────────────────────────────────────────────────────────────────────────────
 
 table {
   border-collapse: collapse;
@@ -32,5 +182,283 @@ table {
 
 th, td {
   text-align: left;
-  padding: 0.75rem;
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+th {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Scrollbar Styling
+// ─────────────────────────────────────────────────────────────────────────────
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-night);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-light);
+  border-radius: 4px;
+
+  &:hover {
+    background: var(--color-text-muted);
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Utility Classes
+// ─────────────────────────────────────────────────────────────────────────────
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+}
+
+.gold-accent {
+  color: var(--color-gold);
+}
+
+.cyan-accent {
+  color: var(--color-cyan);
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+.text-secondary {
+  color: var(--color-text-secondary);
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Animations
+// ─────────────────────────────────────────────────────────────────────────────
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 10px var(--color-cyan-glow);
+  }
+  50% {
+    box-shadow: 0 0 25px var(--color-cyan-glow), 0 0 40px var(--color-cyan-glow);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Button Variants
+// ─────────────────────────────────────────────────────────────────────────────
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-base);
+
+  &--primary {
+    background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-dim) 100%);
+    color: var(--color-void);
+
+    &:hover {
+      background: linear-gradient(135deg, var(--color-gold-bright) 0%, var(--color-gold) 100%);
+      box-shadow: var(--shadow-glow-gold);
+      transform: translateY(-1px);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  &--secondary {
+    background: var(--color-elevated);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border-light);
+
+    &:hover {
+      background: var(--color-border);
+      border-color: var(--color-text-muted);
+    }
+  }
+
+  &--ghost {
+    background: transparent;
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border);
+
+    &:hover {
+      color: var(--color-cyan);
+      border-color: var(--color-cyan);
+      background: rgba(0, 212, 255, 0.1);
+    }
+  }
+
+  &--danger {
+    background: transparent;
+    color: var(--color-danger);
+    border: 1px solid var(--color-danger);
+
+    &:hover {
+      background: var(--color-danger);
+      color: white;
+    }
+  }
+
+  &--cyan {
+    background: linear-gradient(135deg, var(--color-cyan) 0%, var(--color-cyan-dim) 100%);
+    color: var(--color-void);
+
+    &:hover {
+      box-shadow: var(--shadow-glow-cyan);
+      transform: translateY(-1px);
+    }
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Badge / Chip Styles
+// ─────────────────────────────────────────────────────────────────────────────
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+  background: var(--color-border);
+  color: var(--color-text-secondary);
+
+  &--gold {
+    background: rgba(212, 165, 68, 0.2);
+    color: var(--color-gold);
+    border: 1px solid rgba(212, 165, 68, 0.3);
+  }
+
+  &--cyan {
+    background: rgba(0, 212, 255, 0.15);
+    color: var(--color-cyan);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+  }
+
+  &--success {
+    background: rgba(34, 197, 94, 0.15);
+    color: var(--color-success);
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Input Styles
+// ─────────────────────────────────────────────────────────────────────────────
+
+input, select {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  transition: all var(--transition-fast);
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-cyan);
+    box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.15);
+  }
+
+  &::placeholder {
+    color: var(--color-text-muted);
+  }
+}
+
+select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236a6a7a' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
 }

@@ -16,6 +16,8 @@ export class DraftTickerComponent {
   @Input() isUserTurn = false;
   @Input() teams: TeamRoster[] = [];
   @Input() makingPick = false;
+  @Input() timeRemaining = 120;
+  @Input() aiPicking = false;
   @Output() autoPick = new EventEmitter<void>();
 
   get currentRound(): number {
@@ -31,6 +33,18 @@ export class DraftTickerComponent {
       return '';
     }
     return this.teams[this.currentTeamIndex]?.teamName || '';
+  }
+
+  get formattedTime(): string {
+    const minutes = Math.floor(this.timeRemaining / 60);
+    const seconds = this.timeRemaining % 60;
+    return `${minutes}:${seconds.toString().padStart(2, '0')}`;
+  }
+
+  get timerUrgency(): 'normal' | 'warning' | 'danger' {
+    if (this.timeRemaining <= 10) return 'danger';
+    if (this.timeRemaining <= 30) return 'warning';
+    return 'normal';
   }
 
   onAutoPick(): void {

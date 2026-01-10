@@ -1,71 +1,135 @@
-<div class="home-container">
-  <header class="header">
-    <h1>NBA Fantasy Draft Simulator</h1>
-    <p>Compete against 3 computer opponents in a snake draft</p>
+<div class="home">
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero__content">
+      <span class="hero__eyebrow">Fantasy Basketball</span>
+      <h1 class="hero__title display">
+        <span class="hero__title-line">Draft</span>
+        <span class="hero__title-line hero__title-line--accent">Simulator</span>
+      </h1>
+      <p class="hero__subtitle">
+        Compete against 3 AI opponents in a 13-round snake draft.
+        Build your championship roster.
+      </p>
+    </div>
+    <div class="hero__decoration"></div>
   </header>
 
-  <section class="new-draft-section">
-    <h2>Start New Draft</h2>
-    <div class="draft-options">
-      <label for="position">Select Your Draft Position:</label>
-      <select id="position" [(ngModel)]="selectedPosition">
-        <option [value]="0">1st Pick</option>
-        <option [value]="1">2nd Pick</option>
-        <option [value]="2">3rd Pick</option>
-        <option [value]="3">4th Pick</option>
-      </select>
-      <button
-        class="btn-primary"
-        (click)="startNewDraft()"
-        [disabled]="loading">
-        {{ loading ? 'Starting...' : 'Start Draft' }}
-      </button>
+  <!-- New Draft Section -->
+  <section class="section draft-launcher">
+    <div class="draft-launcher__card glass-card">
+      <div class="draft-launcher__header">
+        <div class="draft-launcher__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="draft-launcher__title">Start New Draft</h2>
+          <p class="draft-launcher__desc">Choose your position and enter the arena</p>
+        </div>
+      </div>
+
+      <div class="draft-launcher__form">
+        <div class="position-selector">
+          <label class="position-selector__label">Draft Position</label>
+          <div class="position-selector__options">
+            <button
+              *ngFor="let pos of [0, 1, 2, 3]"
+              class="position-btn"
+              [class.position-btn--active]="selectedPosition === pos"
+              (click)="selectedPosition = pos">
+              <span class="position-btn__number">{{ pos + 1 }}</span>
+              <span class="position-btn__label">{{ getPositionLabel(pos) }}</span>
+            </button>
+          </div>
+        </div>
+
+        <button
+          class="launch-btn"
+          (click)="startNewDraft()"
+          [disabled]="loading">
+          <span class="launch-btn__text">{{ loading ? 'Initializing...' : 'Enter Draft' }}</span>
+          <svg class="launch-btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+
+      <p class="error-message" *ngIf="error">{{ error }}</p>
     </div>
-    <p class="error" *ngIf="error">{{ error }}</p>
   </section>
 
-  <section class="saved-drafts-section" *ngIf="drafts.length > 0">
-    <h2>Saved Drafts</h2>
-    <div class="drafts-list">
-      <div
-        class="draft-card"
-        *ngFor="let draft of drafts"
+  <!-- Saved Drafts Section -->
+  <section class="section saved-drafts" *ngIf="drafts.length > 0">
+    <div class="section__header">
+      <h2 class="section__title">Your Drafts</h2>
+      <span class="section__count">{{ drafts.length }}</span>
+    </div>
+
+    <div class="drafts-grid">
+      <article
+        class="draft-card glass-card"
+        *ngFor="let draft of drafts; let i = index"
+        [style.animation-delay]="(i * 50) + 'ms'"
         (click)="draft.status === 'completed' ? viewResults(draft.id) : resumeDraft(draft.id)">
-        <div class="draft-info">
-          <span class="draft-date">{{ formatDate(draft.createdAt) }}</span>
-          <span class="draft-status" [class.completed]="draft.status === 'completed'">
-            {{ draft.status === 'completed' ? 'Completed' : 'Pick ' + draft.currentPick + ' of 52' }}
-          </span>
+
+        <div class="draft-card__status-bar" [class.draft-card__status-bar--completed]="draft.status === 'completed'"></div>
+
+        <div class="draft-card__body">
+          <div class="draft-card__meta">
+            <time class="draft-card__date">{{ formatDate(draft.createdAt) }}</time>
+            <span class="draft-card__badge" [class.draft-card__badge--completed]="draft.status === 'completed'">
+              {{ draft.status === 'completed' ? 'Complete' : 'In Progress' }}
+            </span>
+          </div>
+
+          <div class="draft-card__progress" *ngIf="draft.status !== 'completed'">
+            <div class="draft-card__progress-bar">
+              <div
+                class="draft-card__progress-fill"
+                [style.width]="(draft.currentPick / 52 * 100) + '%'">
+              </div>
+            </div>
+            <span class="draft-card__progress-text">Pick {{ draft.currentPick }} of 52</span>
+          </div>
+
+          <div class="draft-card__result" *ngIf="draft.status === 'completed'">
+            <span class="draft-card__result-label">Draft Complete</span>
+          </div>
         </div>
-        <div class="draft-actions">
-          <button class="btn-secondary" *ngIf="draft.status !== 'completed'">
+
+        <div class="draft-card__actions">
+          <button
+            class="btn btn--ghost"
+            *ngIf="draft.status !== 'completed'">
             Resume
           </button>
-          <button class="btn-secondary" *ngIf="draft.status === 'completed'">
-            View Results
+          <button
+            class="btn btn--ghost"
+            *ngIf="draft.status === 'completed'">
+            Results
           </button>
-          <button class="btn-danger" (click)="deleteDraft(draft.id, $event)">
+          <button
+            class="btn btn--danger"
+            (click)="deleteDraft(draft.id, $event)">
             Delete
           </button>
         </div>
-      </div>
+      </article>
     </div>
   </section>
 
-  <section class="info-section">
-    <h2>How It Works</h2>
-    <div class="info-grid">
-      <div class="info-card">
-        <h3>Snake Draft</h3>
-        <p>Draft order reverses each round. Pick 1st in round 1, pick last in round 2.</p>
-      </div>
-      <div class="info-card">
-        <h3>13 Rounds</h3>
-        <p>Build your roster: PG, SG, SF, PF, C, G, F, UTIL + 5 bench spots.</p>
-      </div>
-      <div class="info-card">
-        <h3>AI Opponents</h3>
-        <p>Computer drafts based on PPG + APG + RPG, prioritizing position needs.</p>
+  <!-- How It Works Section -->
+  <section class="section how-it-works">
+    <h2 class="section__title section__title--center">How It Works</h2>
+
+    <div class="features-grid">
+      <div class="feature-card" *ngFor="let feature of features; let i = index" [style.animation-delay]="(i * 100) + 'ms'">
+        <div class="feature-card__icon" [innerHTML]="feature.icon"></div>
+        <h3 class="feature-card__title">{{ feature.title }}</h3>
+        <p class="feature-card__desc">{{ feature.description }}</p>
       </div>
     </div>
   </section>

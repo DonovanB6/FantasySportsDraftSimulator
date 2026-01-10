@@ -1,63 +1,129 @@
-<div class="results-container" *ngIf="!loading && draft">
+<div class="results" *ngIf="!loading && draft">
+  <!-- Celebratory Header -->
   <header class="results-header">
-    <h1>Draft Complete!</h1>
-    <p>Here are the final results</p>
+    <div class="header-decoration"></div>
+    <div class="header-content">
+      <span class="header-eyebrow">Draft Complete</span>
+      <h1 class="header-title display">Final Results</h1>
+    </div>
   </header>
 
-  <div class="standings">
-    <h2>Final Standings</h2>
+  <!-- Champion Card -->
+  <section class="champion-section" *ngIf="sortedTeams[0] as winner">
+    <div class="champion-card" [class.champion-card--user]="winner.isUser">
+      <div class="champion-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 2L15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2z"/>
+        </svg>
+      </div>
+      <div class="champion-content">
+        <span class="champion-label">{{ winner.isUser ? 'You Won!' : 'Champion' }}</span>
+        <h2 class="champion-name">{{ winner.teamName }}</h2>
+        <div class="champion-score">
+          <span class="champion-score-value">{{ winner.totalFantasyScore | number:'1.1-1' }}</span>
+          <span class="champion-score-label">Fantasy Points</span>
+        </div>
+      </div>
+      <div class="champion-particles">
+        <span *ngFor="let i of [1,2,3,4,5,6,7,8]" class="particle"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Standings -->
+  <section class="standings-section">
+    <h2 class="section-title">Final Standings</h2>
     <div class="standings-list">
       <div *ngFor="let team of sortedTeams; let i = index"
-           class="standing-card"
-           [class.winner]="i === 0"
-           [class.user]="team.isUser">
-        <div class="placement">{{ i + 1 }}{{ getPlacementSuffix(i + 1) }}</div>
-        <div class="team-info">
+           class="standing-row"
+           [class.standing-row--user]="team.isUser"
+           [class.standing-row--winner]="i === 0"
+           [style.animation-delay]="(i * 100) + 'ms'">
+        <div class="standing-rank">
+          <span class="rank-number">{{ i + 1 }}</span>
+          <span class="rank-suffix">{{ getPlacementSuffix(i + 1) }}</span>
+        </div>
+        <div class="standing-team">
           <span class="team-name">{{ team.teamName }}</span>
-          <span class="team-score">{{ team.totalFantasyScore | number:'1.1-1' }} pts</span>
+          <span class="team-tag" *ngIf="team.isUser">You</span>
+        </div>
+        <div class="standing-score">
+          <span class="score-value">{{ team.totalFantasyScore | number:'1.1-1' }}</span>
+          <span class="score-label">pts</span>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="all-rosters">
-    <h2>All Team Rosters</h2>
+  <!-- All Rosters -->
+  <section class="rosters-section">
+    <h2 class="section-title">Team Rosters</h2>
     <div class="rosters-grid">
-      <div *ngFor="let team of draft.teams" class="roster-card" [class.user]="team.isUser">
-        <div class="roster-header">
-          <h3>{{ team.teamName }}</h3>
-          <span class="score">{{ team.totalFantasyScore | number:'1.1-1' }} pts</span>
+      <article *ngFor="let team of draft.teams; let i = index"
+               class="roster-card"
+               [class.roster-card--user]="team.isUser"
+               [style.animation-delay]="(i * 100) + 'ms'">
+        <div class="roster-card__header">
+          <div class="roster-card__info">
+            <h3 class="roster-card__name">{{ team.teamName }}</h3>
+            <span class="roster-card__tag" *ngIf="team.isUser">Your Team</span>
+          </div>
+          <div class="roster-card__score">
+            <span class="score-value">{{ team.totalFantasyScore | number:'1.1-1' }}</span>
+            <span class="score-label">pts</span>
+          </div>
         </div>
-        <table class="roster-table">
-          <thead>
-            <tr>
-              <th>Slot</th>
-              <th>Player</th>
-              <th>Pos</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let spot of team.roster" [class.empty]="!spot.playerId">
-              <td class="slot">{{ spot.slot.startsWith('BE') ? 'BENCH' : spot.slot }}</td>
-              <td class="player">{{ spot.playerName || '-' }}</td>
-              <td class="pos">{{ spot.playerPosition || '-' }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+        <div class="roster-card__body">
+          <table class="roster-table">
+            <thead>
+              <tr>
+                <th>Slot</th>
+                <th>Player</th>
+                <th>Pos</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let spot of team.roster"
+                  class="roster-row"
+                  [class.roster-row--empty]="!spot.playerId"
+                  [class.roster-row--bench]="spot.slot.startsWith('BE')">
+                <td class="cell-slot">{{ spot.slot.startsWith('BE') ? 'BN' : spot.slot }}</td>
+                <td class="cell-player">{{ spot.playerName || '-' }}</td>
+                <td class="cell-pos">
+                  <span class="pos-badge" *ngIf="spot.playerPosition">{{ spot.playerPosition }}</span>
+                  <span *ngIf="!spot.playerPosition">-</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
     </div>
-  </div>
+  </section>
 
-  <div class="actions">
-    <button class="btn-primary" (click)="startNewDraft()">Start New Draft</button>
-  </div>
+  <!-- Actions -->
+  <footer class="results-actions">
+    <button class="btn btn--primary btn--lg" (click)="startNewDraft()">
+      <span>Start New Draft</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+      </svg>
+    </button>
+  </footer>
 </div>
 
-<div class="loading" *ngIf="loading">
-  <p>Loading results...</p>
+<!-- Loading State -->
+<div class="state-screen" *ngIf="loading">
+  <div class="loader">
+    <div class="loader__ring"></div>
+    <div class="loader__ring"></div>
+    <div class="loader__ring"></div>
+  </div>
+  <p class="state-screen__text">Loading Results...</p>
 </div>
 
-<div class="error" *ngIf="error">
-  <p>{{ error }}</p>
-  <button (click)="startNewDraft()">Go Home</button>
+<!-- Error State -->
+<div class="state-screen state-screen--error" *ngIf="error">
+  <p class="state-screen__text">{{ error }}</p>
+  <button class="btn btn--primary" (click)="startNewDraft()">Go Home</button>
 </div>

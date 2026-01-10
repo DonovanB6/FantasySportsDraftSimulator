@@ -1,10 +1,16 @@
 <div class="player-list">
   <div class="filters">
-    <input
-      type="text"
-      placeholder="Search players..."
-      [(ngModel)]="searchTerm"
-      class="search-input">
+    <div class="search-wrapper">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/>
+        <path d="M21 21l-4.35-4.35"/>
+      </svg>
+      <input
+        type="text"
+        placeholder="Search players..."
+        [(ngModel)]="searchTerm"
+        class="search-input">
+    </div>
     <select [(ngModel)]="positionFilter" class="position-select">
       <option value="">All Positions</option>
       <option *ngFor="let pos of positions" [value]="pos">{{ pos }}</option>
@@ -15,45 +21,60 @@
     <table>
       <thead>
         <tr>
-          <th (click)="sort('name')" class="sortable">
-            Player{{ getSortIcon('name') }}
+          <th (click)="sort('name')" class="sortable col-player">
+            <span>Player</span>
+            <span class="sort-icon">{{ getSortIcon('name') }}</span>
           </th>
-          <th (click)="sort('position')" class="sortable">
-            Pos{{ getSortIcon('position') }}
+          <th (click)="sort('position')" class="sortable col-pos">
+            <span>Pos</span>
+            <span class="sort-icon">{{ getSortIcon('position') }}</span>
           </th>
-          <th (click)="sort('ppg')" class="sortable num">
-            PPG{{ getSortIcon('ppg') }}
+          <th (click)="sort('ppg')" class="sortable col-stat">
+            <span>PPG</span>
+            <span class="sort-icon">{{ getSortIcon('ppg') }}</span>
           </th>
-          <th (click)="sort('apg')" class="sortable num">
-            APG{{ getSortIcon('apg') }}
+          <th (click)="sort('apg')" class="sortable col-stat">
+            <span>APG</span>
+            <span class="sort-icon">{{ getSortIcon('apg') }}</span>
           </th>
-          <th (click)="sort('rpg')" class="sortable num">
-            RPG{{ getSortIcon('rpg') }}
+          <th (click)="sort('rpg')" class="sortable col-stat">
+            <span>RPG</span>
+            <span class="sort-icon">{{ getSortIcon('rpg') }}</span>
           </th>
-          <th (click)="sort('fantasyScore')" class="sortable num">
-            Score{{ getSortIcon('fantasyScore') }}
+          <th (click)="sort('fantasyScore')" class="sortable col-score">
+            <span>Score</span>
+            <span class="sort-icon">{{ getSortIcon('fantasyScore') }}</span>
           </th>
-          <th></th>
+          <th class="col-action"></th>
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let player of filteredPlayers; let i = index"
-            [class.even]="i % 2 === 0">
-          <td class="player-name">
-            <span class="name">{{ player.name }}</span>
-            <span class="team">{{ player.teamName }}</span>
+        <tr *ngFor="let player of filteredPlayers; let i = index; trackBy: trackByPlayerId"
+            class="player-row"
+            [style.animation-delay]="(i * 20) + 'ms'">
+          <td class="cell-player">
+            <div class="player-info">
+              <span class="player-name">{{ player.name }}</span>
+              <span class="player-team">{{ player.teamName }}</span>
+            </div>
           </td>
-          <td class="position">{{ player.position }}</td>
-          <td class="num">{{ player.ppg }}</td>
-          <td class="num">{{ player.apg }}</td>
-          <td class="num">{{ player.rpg }}</td>
-          <td class="num score">{{ player.fantasyScore }}</td>
-          <td class="action">
+          <td class="cell-pos">
+            <span class="pos-badge">{{ player.position }}</span>
+          </td>
+          <td class="cell-stat">{{ player.ppg }}</td>
+          <td class="cell-stat">{{ player.apg }}</td>
+          <td class="cell-stat">{{ player.rpg }}</td>
+          <td class="cell-score">{{ player.fantasyScore }}</td>
+          <td class="cell-action">
             <button
               class="draft-btn"
               (click)="selectPlayer(player)"
-              [disabled]="!isUserTurn || makingPick">
-              {{ makingPick ? '...' : 'Draft' }}
+              [disabled]="!isUserTurn || makingPick"
+              [class.active]="isUserTurn && !makingPick">
+              <span>{{ makingPick ? 'Drafting...' : 'Draft' }}</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
             </button>
           </td>
         </tr>
@@ -62,6 +83,7 @@
   </div>
 
   <div class="player-count">
-    Showing {{ filteredPlayers.length }} of {{ players.length }} players
+    <span class="count-number">{{ filteredPlayers.length }}</span>
+    <span class="count-text">of {{ players.length }} players available</span>
   </div>
 </div>

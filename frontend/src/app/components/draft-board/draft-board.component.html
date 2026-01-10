@@ -1,31 +1,36 @@
 <div class="draft-board">
-  <h3>Draft Board</h3>
   <div class="board-scroll">
     <table>
       <thead>
         <tr>
-          <th class="round-col">Rd</th>
-          <th *ngFor="let team of teams; let i = index" class="team-col">
-            {{ team.isUser ? 'You' : 'CPU ' + i }}
+          <th class="col-round">RD</th>
+          <th *ngFor="let team of teams; let i = index"
+              class="col-team"
+              [class.col-team--user]="team.isUser">
+            <span class="team-label">{{ team.isUser ? 'You' : 'CPU ' + (i + 1) }}</span>
           </th>
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let round of rounds">
-          <td class="round-num">{{ round }}</td>
+        <tr *ngFor="let round of rounds" class="round-row">
+          <td class="cell-round">
+            <span class="round-number">{{ round }}</span>
+          </td>
           <td *ngFor="let team of teams; let teamIndex = index"
-              class="pick-cell"
-              [class.current]="getPickForCell(round, teamIndex)?.overallPick === currentPick"
-              [class.picked]="getPickForCell(round, teamIndex)?.playerId"
-              [class.user-team]="team.isUser">
+              class="cell-pick"
+              [class.cell-pick--user]="team.isUser"
+              [class.cell-pick--current]="getPickForCell(round, teamIndex)?.overallPick === currentPick"
+              [class.cell-pick--filled]="getPickForCell(round, teamIndex)?.playerId">
             <ng-container *ngIf="getPickForCell(round, teamIndex) as pick">
               <div class="pick-content" *ngIf="pick.playerId; else emptyPick">
-                <span class="pick-number">{{ pick.overallPick }}</span>
-                <span class="player-name">{{ pick.playerName }}</span>
-                <span class="player-pos">{{ pick.playerPosition }}</span>
+                <span class="pick-num">#{{ pick.overallPick }}</span>
+                <span class="pick-player">{{ pick.playerName }}</span>
+                <span class="pick-pos">{{ pick.playerPosition }}</span>
               </div>
               <ng-template #emptyPick>
-                <span class="pick-number pending">{{ pick.overallPick }}</span>
+                <div class="pick-empty">
+                  <span class="pick-num">#{{ pick.overallPick }}</span>
+                </div>
               </ng-template>
             </ng-container>
           </td>

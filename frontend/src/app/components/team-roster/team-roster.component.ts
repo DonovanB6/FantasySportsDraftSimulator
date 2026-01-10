@@ -25,4 +25,8 @@ export class TeamRosterComponent {
   getPlayerForSlot(slot: RosterSlot) {
     return this.team.roster.find(r => r.slot === slot);
   }
+
+  getFilledCount(slots: RosterSlot[]): number {
+    return slots.filter(slot => this.getPlayerForSlot(slot)?.playerId).length;
+  }
 }

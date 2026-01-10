@@ -1,43 +1,61 @@
 <div class="team-roster">
   <div class="roster-header">
-    <h3>{{ team.teamName }}</h3>
-    <span class="total-score">{{ team.totalFantasyScore | number:'1.1-1' }} pts</span>
+    <div class="roster-header__info">
+      <span class="roster-header__label">Your Team</span>
+      <h3 class="roster-header__name">{{ team.teamName }}</h3>
+    </div>
+    <div class="roster-header__score">
+      <span class="score-value">{{ team.totalFantasyScore | number:'1.1-1' }}</span>
+      <span class="score-label">PTS</span>
+    </div>
   </div>
 
   <div class="roster-section">
-    <h4>Starting Lineup</h4>
+    <div class="section-header">
+      <h4 class="section-title">Starting Lineup</h4>
+      <span class="section-count">{{ getFilledCount(startingSlots) }}/8</span>
+    </div>
     <div class="roster-slots">
-      <div *ngFor="let slot of startingSlots"
+      <div *ngFor="let slot of startingSlots; let i = index"
            class="roster-slot"
-           [class.filled]="getPlayerForSlot(slot)?.playerId">
-        <span class="slot-label">{{ getSlotLabel(slot) }}</span>
+           [class.roster-slot--filled]="getPlayerForSlot(slot)?.playerId"
+           [style.animation-delay]="(i * 30) + 'ms'">
+        <div class="slot-position">
+          <span class="slot-label">{{ getSlotLabel(slot) }}</span>
+        </div>
         <div class="slot-content" *ngIf="getPlayerForSlot(slot) as spot">
           <ng-container *ngIf="spot.playerId; else emptySlot">
             <span class="player-name">{{ spot.playerName }}</span>
             <span class="player-pos">{{ spot.playerPosition }}</span>
           </ng-container>
           <ng-template #emptySlot>
-            <span class="empty">Empty</span>
+            <span class="empty-label">Empty</span>
           </ng-template>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="roster-section">
-    <h4>Bench</h4>
+  <div class="roster-section roster-section--bench">
+    <div class="section-header">
+      <h4 class="section-title">Bench</h4>
+      <span class="section-count">{{ getFilledCount(benchSlots) }}/5</span>
+    </div>
     <div class="roster-slots">
-      <div *ngFor="let slot of benchSlots"
-           class="roster-slot bench"
-           [class.filled]="getPlayerForSlot(slot)?.playerId">
-        <span class="slot-label">{{ getSlotLabel(slot) }}</span>
+      <div *ngFor="let slot of benchSlots; let i = index"
+           class="roster-slot roster-slot--bench"
+           [class.roster-slot--filled]="getPlayerForSlot(slot)?.playerId"
+           [style.animation-delay]="((8 + i) * 30) + 'ms'">
+        <div class="slot-position">
+          <span class="slot-label">BN</span>
+        </div>
         <div class="slot-content" *ngIf="getPlayerForSlot(slot) as spot">
           <ng-container *ngIf="spot.playerId; else emptyBench">
             <span class="player-name">{{ spot.playerName }}</span>
             <span class="player-pos">{{ spot.playerPosition }}</span>
           </ng-container>
           <ng-template #emptyBench>
-            <span class="empty">Empty</span>
+            <span class="empty-label">Empty</span>
           </ng-template>
         </div>
       </div>

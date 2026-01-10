@@ -1,0 +1,1040 @@
+{
+  "id": "e773d319-a11f-4c7e-9519-2a21551e0d20",
+  "status": "completed",
+  "settings": {
+    "numTeams": 4,
+    "rosterSize": 13,
+    "userTeamIndex": 0
+  },
+  "currentPick": 53,
+  "draftOrder": [
+    0,
+    1,
+    2,
+    3,
+    3,
+    2,
+    1,
+    0,
+    0,
+    1,
+    2,
+    3,
+    3,
+    2,
+    1,
+    0,
+    0,
+    1,
+    2,
+    3,
+    3,
+    2,
+    1,
+    0,
+    0,
+    1,
+    2,
+    3,
+    3,
+    2,
+    1,
+    0,
+    0,
+    1,
+    2,
+    3,
+    3,
+    2,
+    1,
+    0,
+    0,
+    1,
+    2,
+    3,
+    3,
+    2,
+    1,
+    0,
+    0,
+    1,
+    2,
+    3
+  ],
+  "picks": [
+    {
+      "round": 1,
+      "pickInRound": 1,
+      "overallPick": 1,
+      "teamIndex": 0,
+      "playerId": "jokicni01",
+      "playerName": "Nikola Jokic",
+      "playerPosition": "C",
+      "fantasyScore": 17.52,
+      "timestamp": "2026-01-04T20:27:18.470Z"
+    },
+    {
+      "round": 1,
+      "pickInRound": 2,
+      "overallPick": 2,
+      "teamIndex": 1,
+      "playerId": "antetgi01",
+      "playerName": "Giannis Antetokounmpo",
+      "playerPosition": "PF",
+      "fantasyScore": 16.25,
+      "timestamp": "2026-01-04T20:27:18.470Z"
+    },
+    {
+      "round": 1,
+      "pickInRound": 3,
+      "overallPick": 3,
+      "teamIndex": 2,
+      "playerId": "doncilu01",
+      "playerName": "Luka Doncic",
+      "playerPosition": "G",
+      "fantasyScore": 14.76,
+      "timestamp": "2026-01-04T20:27:18.471Z"
+    },
+    {
+      "round": 1,
+      "pickInRound": 4,
+      "overallPick": 4,
+      "teamIndex": 3,
+      "playerId": "gilgesh01",
+      "playerName": "Shai Gilgeous-Alexander",
+      "playerPosition": "G",
+      "fantasyScore": 14.69,
+      "timestamp": "2026-01-04T20:27:18.471Z"
+    },
+    {
+      "round": 2,
+      "pickInRound": 1,
+      "overallPick": 5,
+      "teamIndex": 3,
+      "playerId": "tatumja01",
+      "playerName": "Jayson Tatum",
+      "playerPosition": "F",
+      "fantasyScore": 13.82,
+      "timestamp": "2026-01-04T20:27:18.471Z"
+    },
+    {
+      "round": 2,
+      "pickInRound": 2,
+      "overallPick": 6,
+      "teamIndex": 2,
+      "playerId": "cunnica01",
+      "playerName": "Cade Cunningham",
+      "playerPosition": "G",
+      "fantasyScore": 13.78,
+      "timestamp": "2026-01-04T20:27:18.472Z"
+    },
+    {
+      "round": 2,
+      "pickInRound": 3,
+      "overallPick": 7,
+      "teamIndex": 1,
+      "playerId": "davisan02",
+      "playerName": "Anthony Davis",
+      "playerPosition": "FC",
+      "fantasyScore": 13.66,
+      "timestamp": "2026-01-04T20:27:18.472Z"
+    },
+    {
+      "round": 2,
+      "pickInRound": 4,
+      "overallPick": 8,
+      "teamIndex": 0,
+      "playerId": "jamesle01",
+      "playerName": "LeBron James",
+      "playerPosition": "F",
+      "fantasyScore": 13.48,
+      "timestamp": "2026-01-04T20:27:44.953Z"
+    },
+    {
+      "round": 3,
+      "pickInRound": 1,
+      "overallPick": 9,
+      "teamIndex": 0,
+      "playerId": "hardeja01",
+      "playerName": "James Harden",
+      "playerPosition": "G",
+      "fantasyScore": 12.43,
+      "timestamp": "2026-01-04T20:27:47.501Z"
+    },
+    {
+      "round": 3,
+      "pickInRound": 2,
+      "overallPick": 10,
+      "teamIndex": 1,
+      "playerId": "townska01",
+      "playerName": "Karl-Anthony Towns",
+      "playerPosition": "C",
+      "fantasyScore": 13.43,
+      "timestamp": "2026-01-04T20:27:47.503Z"
+    },
+    {
+      "round": 3,
+      "pickInRound": 3,
+      "overallPick": 11,
+      "teamIndex": 2,
+      "playerId": "sabondo01",
+      "playerName": "Domantas Sabonis",
+      "playerPosition": "C",
+      "fantasyScore": 13.01,
+      "timestamp": "2026-01-04T20:27:47.503Z"
+    },
+    {
+      "round": 3,
+      "pickInRound": 4,
+      "overallPick": 12,
+      "teamIndex": 3,
+      "playerId": "wembavi01",
+      "playerName": "Victor Wembanyama",
+      "playerPosition": "FC",
+      "fantasyScore": 12.97,
+      "timestamp": "2026-01-04T20:27:47.503Z"
+    },
+    {
+      "round": 4,
+      "pickInRound": 1,
+      "overallPick": 13,
+      "teamIndex": 3,
+      "playerId": "youngtr01",
+      "playerName": "Trae Young",
+      "playerPosition": "PG",
+      "fantasyScore": 12.97,
+      "timestamp": "2026-01-04T20:27:47.503Z"
+    },
+    {
+      "round": 4,
+      "pickInRound": 2,
+      "overallPick": 14,
+      "teamIndex": 2,
+      "playerId": "banchpa01",
+      "playerName": "Paolo Banchero",
+      "playerPosition": "PF",
+      "fantasyScore": 12.72,
+      "timestamp": "2026-01-04T20:27:47.504Z"
+    },
+    {
+      "round": 4,
+      "pickInRound": 3,
+      "overallPick": 15,
+      "teamIndex": 1,
+      "playerId": "edwaran01",
+      "playerName": "Anthony Edwards",
+      "playerPosition": "GF",
+      "fantasyScore": 12.6,
+      "timestamp": "2026-01-04T20:27:47.504Z"
+    },
+    {
+      "round": 4,
+      "pickInRound": 4,
+      "overallPick": 16,
+      "teamIndex": 0,
+      "playerId": "foxde01",
+      "playerName": "De'Aaron Fox",
+      "playerPosition": "PG",
+      "fantasyScore": 12.04,
+      "timestamp": "2026-01-04T20:27:49.448Z"
+    },
+    {
+      "round": 5,
+      "pickInRound": 1,
+      "overallPick": 17,
+      "teamIndex": 0,
+      "playerId": "brunsja01",
+      "playerName": "Jalen Brunson",
+      "playerPosition": "PG",
+      "fantasyScore": 12.06,
+      "timestamp": "2026-01-04T20:27:52.253Z"
+    },
+    {
+      "round": 5,
+      "pickInRound": 2,
+      "overallPick": 18,
+      "teamIndex": 1,
+      "playerId": "ballla01",
+      "playerName": "LaMelo Ball",
+      "playerPosition": "PG",
+      "fantasyScore": 12.5,
+      "timestamp": "2026-01-04T20:27:52.254Z"
+    },
+    {
+      "round": 5,
+      "pickInRound": 3,
+      "overallPick": 19,
+      "teamIndex": 2,
+      "playerId": "willizi01",
+      "playerName": "Zion Williamson",
+      "playerPosition": "PF",
+      "fantasyScore": 12.36,
+      "timestamp": "2026-01-04T20:27:52.254Z"
+    },
+    {
+      "round": 5,
+      "pickInRound": 4,
+      "overallPick": 20,
+      "teamIndex": 3,
+      "playerId": "duranke01",
+      "playerName": "Kevin Durant",
+      "playerPosition": "F",
+      "fantasyScore": 12.28,
+      "timestamp": "2026-01-04T20:27:52.255Z"
+    },
+    {
+      "round": 6,
+      "pickInRound": 1,
+      "overallPick": 21,
+      "teamIndex": 3,
+      "playerId": "bookede01",
+      "playerName": "Devin Booker",
+      "playerPosition": "SG",
+      "fantasyScore": 12.25,
+      "timestamp": "2026-01-04T20:27:52.255Z"
+    },
+    {
+      "round": 6,
+      "pickInRound": 2,
+      "overallPick": 22,
+      "teamIndex": 2,
+      "playerId": "lillada01",
+      "playerName": "Damian Lillard",
+      "playerPosition": "PG",
+      "fantasyScore": 12.24,
+      "timestamp": "2026-01-04T20:27:52.255Z"
+    },
+    {
+      "round": 6,
+      "pickInRound": 3,
+      "overallPick": 23,
+      "teamIndex": 1,
+      "playerId": "maxeyty01",
+      "playerName": "Tyrese Maxey",
+      "playerPosition": "G",
+      "fantasyScore": 11.92,
+      "timestamp": "2026-01-04T20:27:52.256Z"
+    },
+    {
+      "round": 6,
+      "pickInRound": 4,
+      "overallPick": 24,
+      "teamIndex": 0,
+      "playerId": "irvinky01",
+      "playerName": "Kyrie Irving",
+      "playerPosition": "PG",
+      "fantasyScore": 11.37,
+      "timestamp": "2026-01-04T20:27:54.077Z"
+    },
+    {
+      "round": 7,
+      "pickInRound": 1,
+      "overallPick": 25,
+      "teamIndex": 0,
+      "playerId": "johnsja05",
+      "playerName": "Jalen Johnson",
+      "playerPosition": "F",
+      "fantasyScore": 11.3,
+      "timestamp": "2026-01-04T20:27:56.127Z"
+    },
+    {
+      "round": 7,
+      "pickInRound": 2,
+      "overallPick": 26,
+      "teamIndex": 1,
+      "playerId": "wagnefr01",
+      "playerName": "Franz Wagner",
+      "playerPosition": "GF",
+      "fantasyScore": 11.53,
+      "timestamp": "2026-01-04T20:27:56.129Z"
+    },
+    {
+      "round": 7,
+      "pickInRound": 3,
+      "overallPick": 27,
+      "teamIndex": 2,
+      "playerId": "embiijo01",
+      "playerName": "Joel Embiid",
+      "playerPosition": "C",
+      "fantasyScore": 12.14,
+      "timestamp": "2026-01-04T20:27:56.129Z"
+    },
+    {
+      "round": 7,
+      "pickInRound": 4,
+      "overallPick": 28,
+      "teamIndex": 3,
+      "playerId": "curryst01",
+      "playerName": "Stephen Curry",
+      "playerPosition": "PG",
+      "fantasyScore": 11.66,
+      "timestamp": "2026-01-04T20:27:56.129Z"
+    },
+    {
+      "round": 8,
+      "pickInRound": 1,
+      "overallPick": 29,
+      "teamIndex": 3,
+      "playerId": "sengual01",
+      "playerName": "Alperen Sengun",
+      "playerPosition": "C",
+      "fantasyScore": 11.44,
+      "timestamp": "2026-01-04T20:27:56.130Z"
+    },
+    {
+      "round": 8,
+      "pickInRound": 2,
+      "overallPick": 30,
+      "teamIndex": 2,
+      "playerId": "lavinza01",
+      "playerName": "Zach LaVine",
+      "playerPosition": "GF",
+      "fantasyScore": 11.1,
+      "timestamp": "2026-01-04T20:27:56.130Z"
+    },
+    {
+      "round": 8,
+      "pickInRound": 3,
+      "overallPick": 31,
+      "teamIndex": 1,
+      "playerId": "ingrabr01",
+      "playerName": "Brandon Ingram",
+      "playerPosition": "GF",
+      "fantasyScore": 10.98,
+      "timestamp": "2026-01-04T20:27:56.131Z"
+    },
+    {
+      "round": 8,
+      "pickInRound": 4,
+      "overallPick": 32,
+      "teamIndex": 0,
+      "playerId": "willija06",
+      "playerName": "Jalen Williams",
+      "playerPosition": "GF",
+      "fantasyScore": 10.69,
+      "timestamp": "2026-01-04T20:27:57.271Z"
+    },
+    {
+      "round": 9,
+      "pickInRound": 1,
+      "overallPick": 33,
+      "teamIndex": 0,
+      "playerId": "vucevni01",
+      "playerName": "Nikola Vucevic",
+      "playerPosition": "C",
+      "fantasyScore": 10.68,
+      "timestamp": "2026-01-04T20:27:58.885Z"
+    },
+    {
+      "round": 9,
+      "pickInRound": 2,
+      "overallPick": 34,
+      "teamIndex": 1,
+      "playerId": "herroty01",
+      "playerName": "Tyler Herro",
+      "playerPosition": "G",
+      "fantasyScore": 11.53,
+      "timestamp": "2026-01-04T20:27:58.887Z"
+    },
+    {
+      "round": 9,
+      "pickInRound": 3,
+      "overallPick": 35,
+      "teamIndex": 2,
+      "playerId": "moranja01",
+      "playerName": "Ja Morant",
+      "playerPosition": "PG",
+      "fantasyScore": 11.52,
+      "timestamp": "2026-01-04T20:27:58.887Z"
+    },
+    {
+      "round": 9,
+      "pickInRound": 4,
+      "overallPick": 36,
+      "teamIndex": 3,
+      "playerId": "mitchdo01",
+      "playerName": "Donovan Mitchell",
+      "playerPosition": "G",
+      "fantasyScore": 11.16,
+      "timestamp": "2026-01-04T20:27:58.887Z"
+    },
+    {
+      "round": 10,
+      "pickInRound": 1,
+      "overallPick": 37,
+      "teamIndex": 3,
+      "playerId": "barrerj01",
+      "playerName": "R.J. Barrett",
+      "playerPosition": "GF",
+      "fantasyScore": 10.94,
+      "timestamp": "2026-01-04T20:27:58.887Z"
+    },
+    {
+      "round": 10,
+      "pickInRound": 2,
+      "overallPick": 38,
+      "teamIndex": 2,
+      "playerId": "barnesc01",
+      "playerName": "Scottie Barnes",
+      "playerPosition": "F",
+      "fantasyScore": 10.93,
+      "timestamp": "2026-01-04T20:27:58.887Z"
+    },
+    {
+      "round": 10,
+      "pickInRound": 3,
+      "overallPick": 39,
+      "teamIndex": 1,
+      "playerId": "brownja02",
+      "playerName": "Jaylen Brown",
+      "playerPosition": "GF",
+      "fantasyScore": 10.86,
+      "timestamp": "2026-01-04T20:27:58.888Z"
+    },
+    {
+      "round": 10,
+      "pickInRound": 4,
+      "overallPick": 40,
+      "teamIndex": 0,
+      "playerId": "thomaca02",
+      "playerName": "Cam Thomas",
+      "playerPosition": "G",
+      "fantasyScore": 10.35,
+      "timestamp": "2026-01-04T20:28:00.041Z"
+    },
+    {
+      "round": 11,
+      "pickInRound": 1,
+      "overallPick": 41,
+      "teamIndex": 0,
+      "playerId": "zubaciv01",
+      "playerName": "Ivica Zubac",
+      "playerPosition": "C",
+      "fantasyScore": 10.68,
+      "timestamp": "2026-01-04T20:28:02.052Z"
+    },
+    {
+      "round": 11,
+      "pickInRound": 2,
+      "overallPick": 42,
+      "teamIndex": 1,
+      "playerId": "adebaba01",
+      "playerName": "Bam Adebayo",
+      "playerPosition": "C",
+      "fantasyScore": 10.67,
+      "timestamp": "2026-01-04T20:28:02.054Z"
+    },
+    {
+      "round": 11,
+      "pickInRound": 3,
+      "overallPick": 43,
+      "teamIndex": 2,
+      "playerId": "bridgmi02",
+      "playerName": "Miles Bridges",
+      "playerPosition": "F",
+      "fantasyScore": 10.57,
+      "timestamp": "2026-01-04T20:28:02.055Z"
+    },
+    {
+      "round": 11,
+      "pickInRound": 4,
+      "overallPick": 44,
+      "teamIndex": 3,
+      "playerId": "halibty01",
+      "playerName": "Tyrese Haliburton",
+      "playerPosition": "PG",
+      "fantasyScore": 10.46,
+      "timestamp": "2026-01-04T20:28:02.055Z"
+    },
+    {
+      "round": 12,
+      "pickInRound": 1,
+      "overallPick": 45,
+      "teamIndex": 3,
+      "playerId": "murraja01",
+      "playerName": "Jamal Murray",
+      "playerPosition": "G",
+      "fantasyScore": 10.45,
+      "timestamp": "2026-01-04T20:28:02.056Z"
+    },
+    {
+      "round": 12,
+      "pickInRound": 2,
+      "overallPick": 46,
+      "teamIndex": 2,
+      "playerId": "murrade01",
+      "playerName": "Dejounte Murray",
+      "playerPosition": "G",
+      "fantasyScore": 10.43,
+      "timestamp": "2026-01-04T20:28:02.056Z"
+    },
+    {
+      "round": 12,
+      "pickInRound": 3,
+      "overallPick": 47,
+      "teamIndex": 1,
+      "playerId": "mobleev01",
+      "playerName": "Evan Mobley",
+      "playerPosition": "FC",
+      "fantasyScore": 10.33,
+      "timestamp": "2026-01-04T20:28:02.056Z"
+    },
+    {
+      "round": 12,
+      "pickInRound": 4,
+      "overallPick": 48,
+      "teamIndex": 0,
+      "playerId": "banede01",
+      "playerName": "Desmond Bane",
+      "playerPosition": "GF",
+      "fantasyScore": 10.21,
+      "timestamp": "2026-01-04T20:28:16.533Z"
+    },
+    {
+      "round": 13,
+      "pickInRound": 1,
+      "overallPick": 49,
+      "teamIndex": 0,
+      "playerId": "leonaka01",
+      "playerName": "Kawhi Leonard",
+      "playerPosition": "GF",
+      "fantasyScore": 10.19,
+      "timestamp": "2026-01-04T20:28:18.486Z"
+    },
+    {
+      "round": 13,
+      "pickInRound": 2,
+      "overallPick": 50,
+      "teamIndex": 1,
+      "playerId": "siakapa01",
+      "playerName": "Pascal Siakam",
+      "playerPosition": "FC",
+      "fantasyScore": 10.18,
+      "timestamp": "2026-01-04T20:28:18.488Z"
+    },
+    {
+      "round": 13,
+      "pickInRound": 3,
+      "overallPick": 51,
+      "teamIndex": 2,
+      "playerId": "derozde01",
+      "playerName": "DeMar DeRozan",
+      "playerPosition": "F",
+      "fantasyScore": 10.17,
+      "timestamp": "2026-01-04T20:28:18.488Z"
+    },
+    {
+      "round": 13,
+      "pickInRound": 4,
+      "overallPick": 52,
+      "teamIndex": 3,
+      "playerId": "reaveau01",
+      "playerName": "Austin Reaves",
+      "playerPosition": "GF",
+      "fantasyScore": 10.16,
+      "timestamp": "2026-01-04T20:28:18.489Z"
+    }
+  ],
+  "teams": [
+    {
+      "teamIndex": 0,
+      "teamName": "Your Team",
+      "isUser": true,
+      "roster": [
+        {
+          "slot": "PG",
+          "playerId": "hardeja01",
+          "playerName": "James Harden",
+          "playerPosition": "G"
+        },
+        {
+          "slot": "SG",
+          "playerId": "willija06",
+          "playerName": "Jalen Williams",
+          "playerPosition": "GF"
+        },
+        {
+          "slot": "SF",
+          "playerId": "jamesle01",
+          "playerName": "LeBron James",
+          "playerPosition": "F"
+        },
+        {
+          "slot": "PF",
+          "playerId": "johnsja05",
+          "playerName": "Jalen Johnson",
+          "playerPosition": "F"
+        },
+        {
+          "slot": "C",
+          "playerId": "jokicni01",
+          "playerName": "Nikola Jokic",
+          "playerPosition": "C"
+        },
+        {
+          "slot": "G",
+          "playerId": "foxde01",
+          "playerName": "De'Aaron Fox",
+          "playerPosition": "PG"
+        },
+        {
+          "slot": "F",
+          "playerId": "banede01",
+          "playerName": "Desmond Bane",
+          "playerPosition": "GF"
+        },
+        {
+          "slot": "UTIL",
+          "playerId": "brunsja01",
+          "playerName": "Jalen Brunson",
+          "playerPosition": "PG"
+        },
+        {
+          "slot": "BE1",
+          "playerId": "irvinky01",
+          "playerName": "Kyrie Irving",
+          "playerPosition": "PG"
+        },
+        {
+          "slot": "BE2",
+          "playerId": "vucevni01",
+          "playerName": "Nikola Vucevic",
+          "playerPosition": "C"
+        },
+        {
+          "slot": "BE3",
+          "playerId": "thomaca02",
+          "playerName": "Cam Thomas",
+          "playerPosition": "G"
+        },
+        {
+          "slot": "BE4",
+          "playerId": "zubaciv01",
+          "playerName": "Ivica Zubac",
+          "playerPosition": "C"
+        },
+        {
+          "slot": "BE5",
+          "playerId": "leonaka01",
+          "playerName": "Kawhi Leonard",
+          "playerPosition": "GF"
+        }
+      ],
+      "totalFantasyScore": 153
+    },
+    {
+      "teamIndex": 1,
+      "teamName": "Computer 1",
+      "isUser": false,
+      "roster": [
+        {
+          "slot": "PG",
+          "playerId": "ballla01",
+          "playerName": "LaMelo Ball",
+          "playerPosition": "PG"
+        },
+        {
+          "slot": "SG",
+          "playerId": "edwaran01",
+          "playerName": "Anthony Edwards",
+          "playerPosition": "GF"
+        },
+        {
+          "slot": "SF",
+          "playerId": "wagnefr01",
+          "playerName": "Franz Wagner",
+          "playerPosition": "GF"
+        },
+        {
+          "slot": "PF",
+          "playerId": "antetgi01",
+          "playerName": "Giannis Antetokounmpo",
+          "playerPosition": "PF"
+        },
+        {
+          "slot": "C",
+          "playerId": "davisan02",
+          "playerName": "Anthony Davis",
+          "playerPosition": "FC"
+        },
+        {
+          "slot": "G",
+          "playerId": "maxeyty01",
+          "playerName": "Tyrese Maxey",
+          "playerPosition": "G"
+        },
+        {
+          "slot": "F",
+          "playerId": "ingrabr01",
+          "playerName": "Brandon Ingram",
+          "playerPosition": "GF"
+        },
+        {
+          "slot": "UTIL",
+          "playerId": "townska01",
+          "playerName": "Karl-Anthony Towns",
+          "playerPosition": "C"
+        },
+        {
+          "slot": "BE1",
+          "playerId": "herroty01",
+          "playerName": "Tyler Herro",
+          "playerPosition": "G"
+        },
+        {
+          "slot": "BE2",
+          "playerId": "brownja02",
+          "playerName": "Jaylen Brown",
+          "playerPosition": "GF"
+        },
+        {
+          "slot": "BE3",
+          "playerId": "adebaba01",
+          "playerName": "Bam Adebayo",
+          "playerPosition": "C"
+        },
+        {
+          "slot": "BE4",
+          "playerId": "mobleev01",
+          "playerName": "Evan Mobley",
+          "playerPosition": "FC"
+        },
+        {
+          "slot": "BE5",
+          "playerId": "siakapa01",
+          "playerName": "Pascal Siakam",
+          "playerPosition": "FC"
+        }
+      ],
+      "totalFantasyScore": 156.44000000000003
+    },
+    {
+      "teamIndex": 2,
+      "teamName": "Computer 2",
+      "isUser": false,
+      "roster": [
+        {
+          "slot": "PG",
+          "playerId": "doncilu01",
+          "playerName": "Luka Doncic",
+          "playerPosition": "G"
+        },
+        {
+          "slot": "SG",
+          "playerId": "cunnica01",
+          "playerName": "Cade Cunningham",
+          "playerPosition": "G"
+        },
+        {
+          "slot": "SF",
+          "playerId": "lavinza01",
+          "playerName": "Zach LaVine",
+          "playerPosition": "GF"
+        },
+        {
+          "slot": "PF",
+          "playerId": "banchpa01",
+          "playerName": "Paolo Banchero",
+          "playerPosition": "PF"
+        },
+        {
+          "slot": "C",
+          "playerId": "sabondo01",
+          "playerName": "Domantas Sabonis",
+          "playerPosition": "C"
+        },
+        {
+          "slot": "G",
+          "playerId": "lillada01",
+          "playerName": "Damian Lillard",
+          "playerPosition": "PG"
+        },
+        {
+          "slot": "F",
+          "playerId": "willizi01",
+          "playerName": "Zion Williamson",
+          "playerPosition": "PF"
+        },
+        {
+          "slot": "UTIL",
+          "playerId": "embiijo01",
+          "playerName": "Joel Embiid",
+          "playerPosition": "C"
+        },
+        {
+          "slot": "BE1",
+          "playerId": "moranja01",
+          "playerName": "Ja Morant",
+          "playerPosition": "PG"
+        },
+        {
+          "slot": "BE2",
+          "playerId": "barnesc01",
+          "playerName": "Scottie Barnes",
+          "playerPosition": "F"
+        },
+        {
+          "slot": "BE3",
+          "playerId": "bridgmi02",
+          "playerName": "Miles Bridges",
+          "playerPosition": "F"
+        },
+        {
+          "slot": "BE4",
+          "playerId": "murrade01",
+          "playerName": "Dejounte Murray",
+          "playerPosition": "G"
+        },
+        {
+          "slot": "BE5",
+          "playerId": "derozde01",
+          "playerName": "DeMar DeRozan",
+          "playerPosition": "F"
+        }
+      ],
+      "totalFantasyScore": 155.72999999999996
+    },
+    {
+      "teamIndex": 3,
+      "teamName": "Computer 3",
+      "isUser": false,
+      "roster": [
+        {
+          "slot": "PG",
+          "playerId": "gilgesh01",
+          "playerName": "Shai Gilgeous-Alexander",
+          "playerPosition": "G"
+        },
+        {
+          "slot": "SG",
+          "playerId": "bookede01",
+          "playerName": "Devin Booker",
+          "playerPosition": "SG"
+        },
+        {
+          "slot": "SF",
+          "playerId": "tatumja01",
+          "playerName": "Jayson Tatum",
+          "playerPosition": "F"
+        },
+        {
+          "slot": "PF",
+          "playerId": "wembavi01",
+          "playerName": "Victor Wembanyama",
+          "playerPosition": "FC"
+        },
+        {
+          "slot": "C",
+          "playerId": "sengual01",
+          "playerName": "Alperen Sengun",
+          "playerPosition": "C"
+        },
+        {
+          "slot": "G",
+          "playerId": "youngtr01",
+          "playerName": "Trae Young",
+          "playerPosition": "PG"
+        },
+        {
+          "slot": "F",
+          "playerId": "duranke01",
+          "playerName": "Kevin Durant",
+          "playerPosition": "F"
+        },
+        {
+          "slot": "UTIL",
+          "playerId": "curryst01",
+          "playerName": "Stephen Curry",
+          "playerPosition": "PG"
+        },
+        {
+          "slot": "BE1",
+          "playerId": "mitchdo01",
+          "playerName": "Donovan Mitchell",
+          "playerPosition": "G"
+        },
+        {
+          "slot": "BE2",
+          "playerId": "barrerj01",
+          "playerName": "R.J. Barrett",
+          "playerPosition": "GF"
+        },
+        {
+          "slot": "BE3",
+          "playerId": "halibty01",
+          "playerName": "Tyrese Haliburton",
+          "playerPosition": "PG"
+        },
+        {
+          "slot": "BE4",
+          "playerId": "murraja01",
+          "playerName": "Jamal Murray",
+          "playerPosition": "G"
+        },
+        {
+          "slot": "BE5",
+          "playerId": "reaveau01",
+          "playerName": "Austin Reaves",
+          "playerPosition": "GF"
+        }
+      ],
+      "totalFantasyScore": 155.24999999999997
+    }
+  ],
+  "draftedPlayerIds": [
+    "jokicni01",
+    "antetgi01",
+    "doncilu01",
+    "gilgesh01",
+    "tatumja01",
+    "cunnica01",
+    "davisan02",
+    "jamesle01",
+    "hardeja01",
+    "townska01",
+    "sabondo01",
+    "wembavi01",
+    "youngtr01",
+    "banchpa01",
+    "edwaran01",
+    "foxde01",
+    "brunsja01",
+    "ballla01",
+    "willizi01",
+    "duranke01",
+    "bookede01",
+    "lillada01",
+    "maxeyty01",
+    "irvinky01",
+    "johnsja05",
+    "wagnefr01",
+    "embiijo01",
+    "curryst01",
+    "sengual01",
+    "lavinza01",
+    "ingrabr01",
+    "willija06",
+    "vucevni01",
+    "herroty01",
+    "moranja01",
+    "mitchdo01",
+    "barrerj01",
+    "barnesc01",
+    "brownja02",
+    "thomaca02",
+    "zubaciv01",
+    "adebaba01",
+    "bridgmi02",
+    "halibty01",
+    "murraja01",
+    "murrade01",
+    "mobleev01",
+    "banede01",
+    "leonaka01",
+    "siakapa01",
+    "derozde01",
+    "reaveau01"
+  ],
+  "createdAt": "2026-01-04T20:27:10.728Z",
+  "updatedAt": "2026-01-04T20:28:18.489Z"
+}

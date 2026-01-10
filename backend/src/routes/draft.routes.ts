@@ -20,12 +20,8 @@ router.get('/', (_req: Request, res: Response) => {
 
 router.post('/new', (req: Request, res: Response) => {
   const userTeamIndex = req.body.userTeamIndex ?? 0;
-  let draft = createDraft(userTeamIndex);
-
-  if (!isUserTurn(draft)) {
-    draft = executeAllAIPicks(draft);
-  }
-
+  const draft = createDraft(userTeamIndex);
+  // Don't auto-execute AI picks - let frontend control the pacing
   res.json(draft);
 });
 
@@ -77,11 +73,7 @@ router.post('/:id/pick', (req: Request, res: Response) => {
 
   try {
     draft = makePick(draft, playerId);
-
-    if (draft.status === 'in_progress' && !isUserTurn(draft)) {
-      draft = executeAllAIPicks(draft);
-    }
-
+    // Don't auto-execute AI picks - let frontend control the pacing
     res.json(draft);
   } catch (error) {
     res.status(400).json({ error: (error as Error).message });
@@ -101,12 +93,8 @@ router.post('/:id/auto-pick', (req: Request, res: Response) => {
   }
 
   try {
+    // Execute only a single AI pick - let frontend control the pacing
     draft = executeAIPick(draft);
-
-    if (draft.status === 'in_progress' && !isUserTurn(draft)) {
-      draft = executeAllAIPicks(draft);
-    }
-
     res.json(draft);
   } catch (error) {
     res.status(400).json({ error: (error as Error).message });

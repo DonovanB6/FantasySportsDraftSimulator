@@ -1,26 +1,64 @@
-<div class="draft-ticker">
-  <div class="pick-info">
-    <span class="round">Round {{ currentRound }}</span>
-    <span class="separator">|</span>
-    <span class="pick">Pick {{ currentPick }} of {{ totalPicks }}</span>
+<div class="draft-ticker"
+     [class.draft-ticker--user-turn]="isUserTurn"
+     [class.draft-ticker--ai-picking]="aiPicking">
+  <div class="ticker-pick">
+    <span class="ticker-label">Pick</span>
+    <span class="ticker-number">{{ currentPick }}</span>
+    <span class="ticker-total">/ {{ totalPicks }}</span>
   </div>
 
-  <div class="turn-info" [class.user-turn]="isUserTurn">
-    <ng-container *ngIf="isUserTurn; else computerTurn">
-      <span class="your-pick">Your Pick!</span>
-      <span class="hint">Select a player from the list</span>
+  <div class="ticker-status">
+    <!-- User's Turn -->
+    <ng-container *ngIf="isUserTurn && !makingPick">
+      <div class="status-user">
+        <span class="status-alert">Your Pick</span>
+        <div class="timer" [class.timer--warning]="timerUrgency === 'warning'" [class.timer--danger]="timerUrgency === 'danger'">
+          <svg class="timer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+          <span class="timer-value">{{ formattedTime }}</span>
+        </div>
+      </div>
     </ng-container>
-    <ng-template #computerTurn>
-      <span class="team-name">{{ currentTeamName }}</span>
-      <span class="waiting">is on the clock</span>
-    </ng-template>
+
+    <!-- AI Picking -->
+    <ng-container *ngIf="aiPicking">
+      <div class="status-ai">
+        <span class="status-team">{{ currentTeamName }}</span>
+        <div class="ai-picking-indicator">
+          <span class="ai-dot"></span>
+          <span class="ai-dot"></span>
+          <span class="ai-dot"></span>
+          <span class="ai-text">Selecting...</span>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- Waiting for AI (not actively picking) -->
+    <ng-container *ngIf="!isUserTurn && !aiPicking && !makingPick">
+      <div class="status-waiting">
+        <span class="status-team">{{ currentTeamName }}</span>
+        <span class="status-hint">On the clock</span>
+      </div>
+    </ng-container>
+
+    <!-- User making pick -->
+    <ng-container *ngIf="makingPick && isUserTurn">
+      <div class="status-picking">
+        <span class="status-alert">Drafting...</span>
+      </div>
+    </ng-container>
   </div>
 
   <button
-    class="auto-pick-btn"
+    class="auto-btn"
     (click)="onAutoPick()"
     [disabled]="!isUserTurn || makingPick"
-    *ngIf="isUserTurn">
-    {{ makingPick ? 'Picking...' : 'Auto Pick' }}
+    *ngIf="isUserTurn && !makingPick">
+    <span class="auto-btn__text">Auto</span>
+    <svg class="auto-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+    </svg>
   </button>
 </div>

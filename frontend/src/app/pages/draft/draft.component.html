@@ -1,50 +1,107 @@
-<div class="draft-container" *ngIf="!loading && draft">
+<div class="draft" *ngIf="!loading && draft">
+  <!-- Broadcast Header -->
   <header class="draft-header">
-    <button class="btn-back" (click)="goHome()">&larr; Home</button>
-    <h1>NBA Fantasy Draft</h1>
-    <app-draft-ticker
-      [currentPick]="draft.currentPick"
-      [totalPicks]="draft.picks.length"
-      [currentTeamIndex]="currentTeamIndex"
-      [isUserTurn]="isUserTurn"
-      [teams]="draft.teams"
-      [makingPick]="makingPick"
-      (autoPick)="onAutoPick()">
-    </app-draft-ticker>
+    <div class="draft-header__left">
+      <button class="back-btn" (click)="goHome()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        <span>Exit Draft</span>
+      </button>
+    </div>
+
+    <div class="draft-header__center">
+      <div class="draft-header__title">
+        <span class="draft-header__label">Live Draft</span>
+        <h1 class="draft-header__round display">Round {{ currentRound }}</h1>
+      </div>
+    </div>
+
+    <div class="draft-header__right">
+      <app-draft-ticker
+        [currentPick]="draft.currentPick"
+        [totalPicks]="draft.picks.length"
+        [currentTeamIndex]="currentTeamIndex"
+        [isUserTurn]="isUserTurn"
+        [teams]="draft.teams"
+        [makingPick]="makingPick"
+        [timeRemaining]="timeRemaining"
+        [aiPicking]="aiPicking"
+        (autoPick)="onAutoPick()">
+      </app-draft-ticker>
+    </div>
   </header>
 
-  <div class="draft-content">
-    <aside class="roster-panel">
-      <app-team-roster
-        *ngIf="userTeam"
-        [team]="userTeam">
-      </app-team-roster>
+  <!-- Main Draft Arena -->
+  <div class="draft-arena">
+    <!-- Left Panel: Your Team -->
+    <aside class="panel panel--roster">
+      <div class="panel__header">
+        <h2 class="panel__title">Your Roster</h2>
+      </div>
+      <div class="panel__content">
+        <app-team-roster
+          *ngIf="userTeam"
+          [team]="userTeam">
+        </app-team-roster>
+      </div>
     </aside>
 
-    <main class="main-panel">
-      <app-player-list
-        [players]="availablePlayers"
-        [isUserTurn]="isUserTurn"
-        [makingPick]="makingPick"
-        (playerSelected)="onPlayerSelect($event)">
-      </app-player-list>
+    <!-- Center Panel: Player Pool -->
+    <main class="panel panel--players">
+      <div class="panel__header">
+        <h2 class="panel__title">Available Players</h2>
+        <span class="panel__count">{{ availablePlayers.length }}</span>
+      </div>
+      <div class="panel__content">
+        <app-player-list
+          [players]="availablePlayers"
+          [isUserTurn]="isUserTurn"
+          [makingPick]="makingPick"
+          (playerSelected)="onPlayerSelect($event)">
+        </app-player-list>
+      </div>
     </main>
 
-    <aside class="board-panel">
-      <app-draft-board
-        [picks]="draft.picks"
-        [teams]="draft.teams"
-        [currentPick]="draft.currentPick">
-      </app-draft-board>
+    <!-- Right Panel: Draft Board -->
+    <aside class="panel panel--board">
+      <div class="panel__header">
+        <h2 class="panel__title">Draft Board</h2>
+      </div>
+      <div class="panel__content">
+        <app-draft-board
+          [picks]="draft.picks"
+          [teams]="draft.teams"
+          [currentPick]="draft.currentPick">
+        </app-draft-board>
+      </div>
     </aside>
   </div>
 </div>
 
-<div class="loading" *ngIf="loading">
-  <p>Loading draft...</p>
+<!-- Loading State -->
+<div class="state-screen" *ngIf="loading">
+  <div class="state-screen__content">
+    <div class="loader">
+      <div class="loader__ring"></div>
+      <div class="loader__ring"></div>
+      <div class="loader__ring"></div>
+    </div>
+    <p class="state-screen__text">Loading Draft...</p>
+  </div>
 </div>
 
-<div class="error" *ngIf="error">
-  <p>{{ error }}</p>
-  <button (click)="goHome()">Go Home</button>
+<!-- Error State -->
+<div class="state-screen state-screen--error" *ngIf="error">
+  <div class="state-screen__content">
+    <div class="state-screen__icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="15" y1="9" x2="9" y2="15"/>
+        <line x1="9" y1="9" x2="15" y2="15"/>
+      </svg>
+    </div>
+    <p class="state-screen__text">{{ error }}</p>
+    <button class="btn btn--primary" (click)="goHome()">Return Home</button>
+  </div>
 </div>

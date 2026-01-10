@@ -1,122 +1,198 @@
+// ═══════════════════════════════════════════════════════════════════════════
+// Draft Board Component — Prime Time Draft Night
+// ═══════════════════════════════════════════════════════════════════════════
+
 .draft-board {
-  padding: 1rem;
   height: 100%;
   display: flex;
   flex-direction: column;
-
-  h3 {
-    margin-bottom: 1rem;
-    color: #1a1a2e;
-  }
+  background: var(--color-night);
 }
 
 .board-scroll {
   flex: 1;
   overflow: auto;
+  padding: var(--space-sm);
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Table Base
+// ─────────────────────────────────────────────────────────────────────────────
 
 table {
   width: 100%;
-  font-size: 0.8rem;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 3px;
+  font-size: 0.75rem;
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Header
+// ─────────────────────────────────────────────────────────────────────────────
 
 thead {
   position: sticky;
   top: 0;
-  background: white;
-  z-index: 1;
+  z-index: 10;
 }
 
 th {
-  padding: 0.5rem;
+  padding: var(--space-sm);
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
   font-weight: 600;
-  color: #666;
-  border-bottom: 2px solid #eee;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   text-align: center;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  border-radius: var(--radius-sm);
+}
+
+.col-round {
+  width: 36px;
+  background: var(--color-elevated);
+}
+
+.col-team {
+  min-width: 75px;
+
+  &--user {
+    background: rgba(0, 212, 255, 0.15);
+    color: var(--color-cyan);
+  }
+}
+
+.team-label {
+  display: block;
   white-space: nowrap;
 }
 
-.round-col {
-  width: 30px;
-}
+// ─────────────────────────────────────────────────────────────────────────────
+// Rows & Cells
+// ─────────────────────────────────────────────────────────────────────────────
 
-.team-col {
-  min-width: 70px;
+.round-row {
+  animation: fadeIn 0.3s ease-out both;
 }
 
 td {
-  padding: 0.25rem;
-  border: 1px solid #f0f0f0;
-  vertical-align: top;
+  vertical-align: middle;
+  border-radius: var(--radius-sm);
 }
 
-.round-num {
+.cell-round {
   text-align: center;
-  font-weight: 600;
-  color: #888;
-  background: #f8f9fa;
+  background: var(--color-elevated);
+  padding: var(--space-sm);
 }
 
-.pick-cell {
-  height: 50px;
-  background: #fafafa;
-  transition: background 0.2s;
+.round-number {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
 
-  &.user-team {
-    background: #f0f4ff;
+// ─────────────────────────────────────────────────────────────────────────────
+// Pick Cells
+// ─────────────────────────────────────────────────────────────────────────────
+
+.cell-pick {
+  height: 56px;
+  padding: 4px;
+  background: var(--color-surface);
+  transition: all var(--transition-fast);
+  position: relative;
+
+  &--user {
+    background: rgba(0, 212, 255, 0.08);
+    border: 1px solid rgba(0, 212, 255, 0.2);
   }
 
-  &.current {
-    background: #fff3cd;
-    animation: pulse 1.5s infinite;
-  }
+  &--filled {
+    background: var(--color-elevated);
 
-  &.picked {
-    background: #e8f5e9;
-
-    &.user-team {
-      background: #e3f2fd;
+    &.cell-pick--user {
+      background: rgba(0, 212, 255, 0.12);
+      border-color: rgba(0, 212, 255, 0.3);
     }
   }
+
+  &--current {
+    background: rgba(212, 165, 68, 0.2) !important;
+    border: 2px solid var(--color-gold) !important;
+    animation: currentPulse 2s ease-in-out infinite;
+    box-shadow: 0 0 15px rgba(212, 165, 68, 0.3);
+  }
 }
 
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.7; }
+@keyframes currentPulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(212, 165, 68, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(212, 165, 68, 0.5);
+  }
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Pick Content
+// ─────────────────────────────────────────────────────────────────────────────
 
 .pick-content {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 2px;
-  padding: 2px;
-}
-
-.pick-number {
-  font-size: 0.7rem;
-  color: #888;
-
-  &.pending {
-    display: block;
-    text-align: center;
-    padding-top: 0.5rem;
-  }
-}
-
-.player-name {
-  font-weight: 500;
-  font-size: 0.75rem;
+  height: 100%;
   text-align: center;
-  line-height: 1.2;
-  color: #333;
+  animation: scaleIn 0.3s var(--transition-spring) both;
 }
 
-.player-pos {
-  font-size: 0.65rem;
-  color: #666;
-  background: #e0e0e0;
-  padding: 1px 4px;
-  border-radius: 3px;
+.pick-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.pick-num {
+  font-family: var(--font-heading);
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  letter-spacing: 0.05em;
+}
+
+.pick-player {
+  font-weight: 600;
+  font-size: 0.7rem;
+  color: var(--color-text-primary);
+  line-height: 1.2;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pick-pos {
+  font-family: var(--font-heading);
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  background: var(--color-border);
+  color: var(--color-text-secondary);
+  border-radius: 2px;
+}
+
+// User picks get cyan position badge
+.cell-pick--user.cell-pick--filled {
+  .pick-pos {
+    background: rgba(0, 212, 255, 0.2);
+    color: var(--color-cyan);
+  }
 }

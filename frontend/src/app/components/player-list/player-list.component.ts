@@ -74,4 +74,8 @@ export class PlayerListComponent {
       this.playerSelected.emit(player);
     }
   }
+
+  trackByPlayerId(index: number, player: Player): string {
+    return player.id;
+  }
 }

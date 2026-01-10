@@ -1,36 +1,87 @@
+// ═══════════════════════════════════════════════════════════════════════════
+// Player List Component — Prime Time Draft Night
+// ═══════════════════════════════════════════════════════════════════════════
+
 .player-list {
   display: flex;
   flex-direction: column;
   height: 100%;
+  background: var(--color-night);
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Filters Section
+// ─────────────────────────────────────────────────────────────────────────────
 
 .filters {
   display: flex;
-  gap: 0.75rem;
-  padding: 1rem;
-  border-bottom: 1px solid #eee;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.search-wrapper {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  width: 18px;
+  height: 18px;
+  color: var(--color-text-muted);
+  pointer-events: none;
 }
 
 .search-input {
-  flex: 1;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  font-size: 0.9rem;
+  width: 100%;
+  padding: var(--space-sm) var(--space-md) var(--space-sm) 40px;
+  background: var(--color-night);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-size: 0.875rem;
+  transition: all var(--transition-fast);
+
+  &::placeholder {
+    color: var(--color-text-muted);
+  }
 
   &:focus {
     outline: none;
-    border-color: #4361ee;
+    border-color: var(--color-cyan);
+    box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.15);
   }
 }
 
 .position-select {
-  padding: 0.5rem 0.75rem;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  font-size: 0.9rem;
-  min-width: 120px;
+  min-width: 140px;
+  padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+  background: var(--color-night);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-size: 0.875rem;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236a6a7a' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  transition: all var(--transition-fast);
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-cyan);
+  }
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Table Styles
+// ─────────────────────────────────────────────────────────────────────────────
 
 .table-container {
   flex: 1;
@@ -39,104 +90,220 @@
 
 table {
   width: 100%;
-  font-size: 0.9rem;
+  border-collapse: collapse;
 }
 
 thead {
   position: sticky;
   top: 0;
-  background: #f8f9fa;
-  z-index: 1;
+  z-index: 10;
+  background: var(--color-surface);
 }
 
 th {
-  padding: 0.75rem;
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
   font-weight: 600;
-  color: #666;
-  border-bottom: 2px solid #eee;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  white-space: nowrap;
 
   &.sortable {
     cursor: pointer;
     user-select: none;
+    transition: color var(--transition-fast);
 
     &:hover {
-      color: #4361ee;
+      color: var(--color-cyan);
+    }
+
+    span {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .sort-icon {
+      margin-left: 4px;
+      opacity: 0.7;
     }
   }
 
-  &.num {
+  &.col-stat,
+  &.col-score {
     text-align: right;
+  }
+
+  &.col-action {
+    width: 100px;
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Table Rows
+// ─────────────────────────────────────────────────────────────────────────────
+
+.player-row {
+  animation: fadeIn 0.3s ease-out both;
+  transition: background var(--transition-fast);
+
+  &:nth-child(even) {
+    background: rgba(26, 26, 36, 0.5);
+  }
+
+  &:hover {
+    background: rgba(0, 212, 255, 0.08);
   }
 }
 
 td {
-  padding: 0.5rem 0.75rem;
-  border-bottom: 1px solid #f0f0f0;
-
-  &.num {
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-  }
-
-  &.score {
-    font-weight: 600;
-    color: #4361ee;
-  }
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
 }
 
-tr.even {
-  background: #fafafa;
+.cell-player {
+  min-width: 180px;
 }
 
-tr:hover {
-  background: #f0f4ff;
+.player-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .player-name {
-  .name {
-    display: block;
-    font-weight: 500;
-  }
-
-  .team {
-    display: block;
-    font-size: 0.8rem;
-    color: #888;
-  }
-}
-
-.position {
   font-weight: 500;
-  color: #666;
+  color: var(--color-text-primary);
+  font-size: 0.875rem;
 }
 
-.action {
-  text-align: right;
+.player-team {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
 }
+
+.cell-pos {
+  width: 60px;
+}
+
+.pos-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 8px;
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--color-elevated);
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-sm);
+}
+
+.cell-stat {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  width: 60px;
+}
+
+.cell-score {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-gold);
+  width: 70px;
+}
+
+.cell-action {
+  text-align: right;
+  width: 100px;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Draft Button
+// ─────────────────────────────────────────────────────────────────────────────
 
 .draft-btn {
-  background: #4361ee;
-  color: white;
-  border: none;
-  padding: 0.4rem 0.75rem;
-  border-radius: 4px;
-  font-size: 0.85rem;
-  cursor: pointer;
-  transition: background 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 6px 12px;
+  background: var(--color-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: not-allowed;
+  transition: all var(--transition-base);
+  opacity: 0.5;
 
-  &:hover:not(:disabled) {
-    background: #3a56d4;
+  svg {
+    width: 14px;
+    height: 14px;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: all var(--transition-base);
   }
 
-  &:disabled {
-    background: #ccc;
-    cursor: not-allowed;
+  &.active {
+    background: linear-gradient(135deg, var(--color-cyan) 0%, var(--color-cyan-dim) 100%);
+    border-color: var(--color-cyan);
+    color: var(--color-void);
+    cursor: pointer;
+    opacity: 1;
+
+    svg {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    &:hover {
+      box-shadow: var(--shadow-glow-cyan);
+      transform: translateX(2px);
+
+      svg {
+        transform: translateX(3px);
+      }
+    }
+  }
+
+  &:disabled:not(.active) {
+    background: var(--color-surface);
+    border-color: var(--color-border);
+    color: var(--color-text-muted);
   }
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Player Count Footer
+// ─────────────────────────────────────────────────────────────────────────────
+
 .player-count {
-  padding: 0.75rem 1rem;
-  font-size: 0.85rem;
-  color: #888;
-  border-top: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+.count-number {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-cyan);
+}
+
+.count-text {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
 }
