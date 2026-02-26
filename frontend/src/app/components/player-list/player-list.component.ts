@@ -1,7 +1,7 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Player, Position } from '../../models/player.model';
+import { Player, Position, NBAPosition, NFLPosition } from '../../models/player.model';
 
 @Component({
   selector: 'app-player-list',
@@ -14,14 +14,21 @@ export class PlayerListComponent {
   @Input() players: Player[] = [];
   @Input() isUserTurn = false;
   @Input() makingPick = false;
+  @Input() sport: 'nba' | 'nfl' = 'nba';
   @Output() playerSelected = new EventEmitter<Player>();
+  @Output() playerDetailRequested = new EventEmitter<Player>();
 
   searchTerm = '';
   positionFilter: Position | '' = '';
   sortColumn: keyof Player = 'fantasyScore';
   sortDirection: 'asc' | 'desc' = 'desc';
 
-  positions: Position[] = ['PG', 'SG', 'SF', 'PF', 'C', 'G', 'F', 'GF', 'FC'];
+  readonly nbaPositions: NBAPosition[] = ['PG', 'SG', 'SF', 'PF', 'C', 'G', 'F', 'GF', 'FC'];
+  readonly nflPositions: NFLPosition[] = ['QB', 'RB', 'WR', 'TE', 'K', 'DEF'];
+
+  get positions(): Position[] {
+    return this.sport === 'nfl' ? this.nflPositions : this.nbaPositions;
+  }
 
   get filteredPlayers(): Player[] {
     let result = [...this.players];
@@ -73,6 +80,11 @@ export class PlayerListComponent {
     if (this.isUserTurn && !this.makingPick) {
       this.playerSelected.emit(player);
     }
+  }
+
+  openDetail(player: Player, event: Event): void {
+    event.stopPropagation();
+    this.playerDetailRequested.emit(player);
   }
 
   trackByPlayerId(index: number, player: Player): string {

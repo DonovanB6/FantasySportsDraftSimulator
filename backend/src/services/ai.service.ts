@@ -1,18 +1,25 @@
 import { Player } from '../models/player.model';
-import { TeamRoster, RosterSlot, SLOT_ELIGIBILITY, canFillSlot } from '../models/team.model';
+import { RosterSlot, canFillSlot } from '../models/team.model';
 import { DraftState } from '../models/draft.model';
-import { getAvailablePlayers } from './player.service';
+import { getAvailablePlayers, getAvailableNFLPlayers } from './player.service';
 import { getUnfilledStartingSlots, makePick, getCurrentTeamIndex } from './draft.service';
+import { SPORT_CONFIGS } from '../config/sport.config';
 
 export function selectAIPick(draft: DraftState): Player {
-  const availablePlayers = getAvailablePlayers(draft.draftedPlayerIds);
+  const sport = draft.settings.sport || 'nba';
+  const sportConfig = SPORT_CONFIGS[sport];
+
+  const availablePlayers = sport === 'nfl'
+    ? getAvailableNFLPlayers(draft.draftedPlayerIds)
+    : getAvailablePlayers(draft.draftedPlayerIds);
+
   const currentTeamIndex = getCurrentTeamIndex(draft);
   const team = draft.teams[currentTeamIndex];
 
-  const unfilledStartingSlots = getUnfilledStartingSlots(team);
+  const unfilledStartingSlots = getUnfilledStartingSlots(team, sportConfig.startingSlots);
 
   if (unfilledStartingSlots.length > 0) {
-    const bestPlayer = findBestPlayerForSlots(availablePlayers, unfilledStartingSlots);
+    const bestPlayer = findBestPlayerForSlots(availablePlayers, unfilledStartingSlots, sportConfig.slotEligibility);
     if (bestPlayer) {
       return bestPlayer;
     }
@@ -22,12 +29,16 @@ export function selectAIPick(draft: DraftState): Player {
   return sortedPlayers[0];
 }
 
-function findBestPlayerForSlots(players: Player[], unfilledSlots: RosterSlot[]): Player | null {
+function findBestPlayerForSlots(
+  players: Player[],
+  unfilledSlots: RosterSlot[],
+  eligibilityMap: Record<string, string[]>
+): Player | null {
   const sortedPlayers = [...players].sort((a, b) => b.fantasyScore - a.fantasyScore);
 
   for (const player of sortedPlayers) {
     for (const slot of unfilledSlots) {
-      if (canFillSlot(slot, player.position)) {
+      if (canFillSlot(slot, player.position, eligibilityMap)) {
         return player;
       }
     }

@@ -21,7 +21,7 @@
         <h2 class="champion-name">{{ winner.teamName }}</h2>
         <div class="champion-score">
           <span class="champion-score-value">{{ winner.totalFantasyScore | number:'1.1-1' }}</span>
-          <span class="champion-score-label">Fantasy Points</span>
+          <span class="champion-score-label">{{ scoreLabel }}</span>
         </div>
       </div>
       <div class="champion-particles">
@@ -49,7 +49,7 @@
         </div>
         <div class="standing-score">
           <span class="score-value">{{ team.totalFantasyScore | number:'1.1-1' }}</span>
-          <span class="score-label">pts</span>
+          <span class="score-label">{{ sport === 'nfl' ? 'PPR' : 'pts' }}</span>
         </div>
       </div>
     </div>

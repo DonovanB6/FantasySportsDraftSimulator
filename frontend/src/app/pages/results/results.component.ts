@@ -60,6 +60,14 @@ export class ResultsComponent implements OnInit {
     return 'th';
   }
 
+  get sport(): 'nba' | 'nfl' {
+    return this.draft?.settings.sport ?? 'nba';
+  }
+
+  get scoreLabel(): string {
+    return this.sport === 'nfl' ? 'PPR Points' : 'Fantasy Points';
+  }
+
   startNewDraft(): void {
     this.router.navigate(['/']);
   }
