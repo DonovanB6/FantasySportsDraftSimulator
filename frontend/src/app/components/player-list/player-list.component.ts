@@ -14,7 +14,16 @@ export class PlayerListComponent {
   @Input() players: Player[] = [];
   @Input() isUserTurn = false;
   @Input() makingPick = false;
-  @Input() sport: 'nba' | 'nfl' = 'nba';
+  private _sport: 'nba' | 'nfl' = 'nba';
+  @Input() set sport(value: 'nba' | 'nfl') {
+    if (this._sport !== value) {
+      this._sport = value;
+      this.positionFilter = '';
+      this.sortColumn = 'fantasyScore';
+      this.sortDirection = 'desc';
+    }
+  }
+  get sport(): 'nba' | 'nfl' { return this._sport; }
   @Output() playerSelected = new EventEmitter<Player>();
   @Output() playerDetailRequested = new EventEmitter<Player>();
 
@@ -48,6 +57,10 @@ export class PlayerListComponent {
     result.sort((a, b) => {
       const aVal = a[this.sortColumn];
       const bVal = b[this.sortColumn];
+      // Treat undefined/null as lowest value so they sort to the bottom on desc
+      if (aVal == null && bVal == null) return 0;
+      if (aVal == null) return 1;
+      if (bVal == null) return -1;
       if (typeof aVal === 'number' && typeof bVal === 'number') {
         return this.sortDirection === 'asc' ? aVal - bVal : bVal - aVal;
       }

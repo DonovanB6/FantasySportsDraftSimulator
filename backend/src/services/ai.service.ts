@@ -13,8 +13,15 @@ export function selectAIPick(draft: DraftState): Player {
     ? getAvailableNFLPlayers(draft.draftedPlayerIds)
     : getAvailablePlayers(draft.draftedPlayerIds);
 
+  if (availablePlayers.length === 0) {
+    throw new Error('No available players to pick');
+  }
+
   const currentTeamIndex = getCurrentTeamIndex(draft);
   const team = draft.teams[currentTeamIndex];
+  if (!team) {
+    throw new Error(`Invalid team index: ${currentTeamIndex}`);
+  }
 
   const unfilledStartingSlots = getUnfilledStartingSlots(team, sportConfig.startingSlots);
 

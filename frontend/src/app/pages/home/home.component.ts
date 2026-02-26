@@ -19,6 +19,24 @@ export class HomeComponent implements OnInit {
   loading = false;
   error = '';
 
+  readonly features = [
+    {
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+      title: 'Snake Draft',
+      description: 'Compete against 3 AI opponents in a realistic snake draft format. Your pick order reverses each round.',
+    },
+    {
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
+      title: 'Live Stats',
+      description: 'Every player ranked by real fantasy scoring — ESPN Standard Points for NBA, PPR for NFL.',
+    },
+    {
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>',
+      title: 'AI Opponents',
+      description: 'Smart AI opponents fill needs by position and value. Auto-pick kicks in if your timer runs out.',
+    },
+  ];
+
   constructor(
     private apiService: ApiService,
     private router: Router

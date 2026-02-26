@@ -126,6 +126,9 @@ export function makePick(draft: DraftState, playerId: string): DraftState {
 
   const currentTeamIndex = getCurrentTeamIndex(draft);
   const team = draft.teams[currentTeamIndex];
+  if (!team) {
+    throw new Error(`Invalid draft state: no team at index ${currentTeamIndex}`);
+  }
 
   const sportConfig = SPORT_CONFIGS[sport];
   const slot = findBestSlotForPlayer(team, player.position, sportConfig.slotEligibility, sportConfig.allSlots);

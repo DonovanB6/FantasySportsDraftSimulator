@@ -12,8 +12,17 @@ import { TeamRoster, RosterSlot } from '../../models/team.model';
 export class TeamRosterComponent {
   @Input() team!: TeamRoster;
 
-  readonly startingSlots: RosterSlot[] = ['PG', 'SG', 'SF', 'PF', 'C', 'G', 'F', 'UTIL'];
-  readonly benchSlots: RosterSlot[] = ['BE1', 'BE2', 'BE3', 'BE4', 'BE5'];
+  get startingSlots(): RosterSlot[] {
+    return this.team.roster
+      .filter(r => !r.slot.startsWith('BE'))
+      .map(r => r.slot);
+  }
+
+  get benchSlots(): RosterSlot[] {
+    return this.team.roster
+      .filter(r => r.slot.startsWith('BE'))
+      .map(r => r.slot);
+  }
 
   getSlotLabel(slot: RosterSlot): string {
     if (slot.startsWith('BE')) {
