@@ -13,7 +13,7 @@
   <div class="roster-section">
     <div class="section-header">
       <h4 class="section-title">Starting Lineup</h4>
-      <span class="section-count">{{ getFilledCount(startingSlots) }}/8</span>
+      <span class="section-count">{{ getFilledCount(startingSlots) }}/{{ startingSlots.length }}</span>
     </div>
     <div class="roster-slots">
       <div *ngFor="let slot of startingSlots; let i = index"
@@ -39,7 +39,7 @@
   <div class="roster-section roster-section--bench">
     <div class="section-header">
       <h4 class="section-title">Bench</h4>
-      <span class="section-count">{{ getFilledCount(benchSlots) }}/5</span>
+      <span class="section-count">{{ getFilledCount(benchSlots) }}/{{ benchSlots.length }}</span>
     </div>
     <div class="roster-slots">
       <div *ngFor="let slot of benchSlots; let i = index"

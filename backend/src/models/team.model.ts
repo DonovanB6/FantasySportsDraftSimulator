@@ -1,14 +1,11 @@
-import { Position } from './player.model';
+export type RosterSlot = string;
 
-export type RosterSlot =
-  | 'PG' | 'SG' | 'SF' | 'PF' | 'C' | 'G' | 'F' | 'UTIL'
-  | 'BE1' | 'BE2' | 'BE3' | 'BE4' | 'BE5';
-
+// NBA-specific constants (kept for backward compatibility)
 export const STARTING_SLOTS: RosterSlot[] = ['PG', 'SG', 'SF', 'PF', 'C', 'G', 'F', 'UTIL'];
 export const BENCH_SLOTS: RosterSlot[] = ['BE1', 'BE2', 'BE3', 'BE4', 'BE5'];
 export const ALL_SLOTS: RosterSlot[] = [...STARTING_SLOTS, ...BENCH_SLOTS];
 
-export const SLOT_ELIGIBILITY: Record<RosterSlot, Position[]> = {
+export const SLOT_ELIGIBILITY: Record<string, string[]> = {
   'PG': ['PG', 'G'],
   'SG': ['SG', 'G', 'GF'],
   'SF': ['SF', 'F', 'GF'],
@@ -28,7 +25,7 @@ export interface RosterSpot {
   slot: RosterSlot;
   playerId: string | null;
   playerName?: string;
-  playerPosition?: Position;
+  playerPosition?: string;
 }
 
 export interface TeamRoster {
@@ -39,8 +36,9 @@ export interface TeamRoster {
   totalFantasyScore: number;
 }
 
-export function createEmptyRoster(teamIndex: number, isUser: boolean): TeamRoster {
-  const roster: RosterSpot[] = ALL_SLOTS.map(slot => ({
+export function createEmptyRoster(teamIndex: number, isUser: boolean, slots?: string[]): TeamRoster {
+  const rosterSlots = slots ?? ALL_SLOTS;
+  const roster: RosterSpot[] = rosterSlots.map(slot => ({
     slot,
     playerId: null,
   }));
@@ -54,6 +52,7 @@ export function createEmptyRoster(teamIndex: number, isUser: boolean): TeamRoste
   };
 }
 
-export function canFillSlot(slot: RosterSlot, position: Position): boolean {
-  return SLOT_ELIGIBILITY[slot].includes(position);
+export function canFillSlot(slot: string, position: string, eligibilityMap?: Record<string, string[]>): boolean {
+  const map = eligibilityMap ?? SLOT_ELIGIBILITY;
+  return (map[slot] ?? []).includes(position);
 }

@@ -1,0 +1,316 @@
+// ═══════════════════════════════════════════════════════════════════════════
+// Player Detail Modal — Prime Time Draft Night
+// ═══════════════════════════════════════════════════════════════════════════
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: var(--space-lg);
+  animation: fadeIn 0.15s ease-out;
+}
+
+.modal-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg), 0 0 60px rgba(0, 212, 255, 0.1);
+  animation: slideUp 0.2s ease-out;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: var(--color-night);
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--color-border-light);
+    border-radius: 3px;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Modal Header
+// ─────────────────────────────────────────────────────────────────────────────
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  padding: var(--space-xl);
+  border-bottom: 1px solid var(--color-border);
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-cyan) 0%, var(--color-gold) 100%);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+}
+
+.modal-player-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.modal-player-identity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.modal-player-name {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+.modal-player-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.modal-team {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.modal-close-btn {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  &:hover {
+    background: var(--color-border);
+    color: var(--color-text-primary);
+    border-color: var(--color-border-light);
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Modal Body
+// ─────────────────────────────────────────────────────────────────────────────
+
+.modal-body {
+  padding: var(--space-xl);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stats-section {
+  &__title {
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: 1px solid var(--color-border);
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Stat Rows (Per Game Stats)
+// ─────────────────────────────────────────────────────────────────────────────
+
+.stat-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+.stat-value {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+
+  &--negative {
+    color: var(--color-danger);
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Fantasy Breakdown Rows
+// ─────────────────────────────────────────────────────────────────────────────
+
+.breakdown-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+
+  &--negative .breakdown-value {
+    color: var(--color-danger);
+  }
+
+  &--bonus {
+    .breakdown-formula {
+      color: var(--color-gold);
+    }
+    .breakdown-value {
+      color: var(--color-gold);
+    }
+  }
+
+  &--total {
+    margin-top: var(--space-sm);
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--color-border-light);
+  }
+}
+
+.breakdown-formula {
+  font-size: 0.8rem;
+  font-family: monospace;
+  color: var(--color-text-muted);
+}
+
+.breakdown-value {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+
+  &--total {
+    font-size: 1.1rem;
+    color: var(--color-cyan);
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Position Badge (larger variant)
+// ─────────────────────────────────────────────────────────────────────────────
+
+.pos-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 10px;
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--color-elevated);
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-sm);
+
+  &--lg {
+    font-size: 0.8rem;
+    padding: 4px 12px;
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// NFL Score Display
+// ─────────────────────────────────────────────────────────────────────────────
+
+.nfl-score-display {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-bottom: var(--space-lg);
+  padding: var(--space-lg);
+  background: rgba(0, 212, 255, 0.06);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: var(--radius-md);
+}
+
+.nfl-score-value {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  color: var(--color-cyan);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.nfl-score-label {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.nfl-score-note {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}

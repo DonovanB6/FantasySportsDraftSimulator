@@ -29,18 +29,30 @@
             <span>Pos</span>
             <span class="sort-icon">{{ getSortIcon('position') }}</span>
           </th>
-          <th (click)="sort('ppg')" class="sortable col-stat">
-            <span>PPG</span>
-            <span class="sort-icon">{{ getSortIcon('ppg') }}</span>
-          </th>
-          <th (click)="sort('apg')" class="sortable col-stat">
-            <span>APG</span>
-            <span class="sort-icon">{{ getSortIcon('apg') }}</span>
-          </th>
-          <th (click)="sort('rpg')" class="sortable col-stat">
-            <span>RPG</span>
-            <span class="sort-icon">{{ getSortIcon('rpg') }}</span>
-          </th>
+
+          <!-- NBA stat columns -->
+          <ng-container *ngIf="sport === 'nba'">
+            <th (click)="sort('ppg')" class="sortable col-stat">
+              <span>PPG</span>
+              <span class="sort-icon">{{ getSortIcon('ppg') }}</span>
+            </th>
+            <th (click)="sort('apg')" class="sortable col-stat">
+              <span>APG</span>
+              <span class="sort-icon">{{ getSortIcon('apg') }}</span>
+            </th>
+            <th (click)="sort('rpg')" class="sortable col-stat">
+              <span>RPG</span>
+              <span class="sort-icon">{{ getSortIcon('rpg') }}</span>
+            </th>
+          </ng-container>
+
+          <!-- NFL stat column -->
+          <ng-container *ngIf="sport === 'nfl'">
+            <th class="col-stat-wide">
+              <span>PPR Pts</span>
+            </th>
+          </ng-container>
+
           <th (click)="sort('fantasyScore')" class="sortable col-score">
             <span>Score</span>
             <span class="sort-icon">{{ getSortIcon('fantasyScore') }}</span>
@@ -51,24 +63,38 @@
       <tbody>
         <tr *ngFor="let player of filteredPlayers; let i = index; trackBy: trackByPlayerId"
             class="player-row"
-            [style.animation-delay]="(i * 20) + 'ms'">
+            [style.animation-delay]="(i * 20) + 'ms'"
+            (click)="selectPlayer(player)"
+            [class.player-row--selectable]="isUserTurn && !makingPick">
           <td class="cell-player">
             <div class="player-info">
-              <span class="player-name">{{ player.name }}</span>
+              <button class="player-name-btn" (click)="openDetail(player, $event)" title="View player details">
+                {{ player.name }}
+              </button>
               <span class="player-team">{{ player.teamName }}</span>
             </div>
           </td>
           <td class="cell-pos">
             <span class="pos-badge">{{ player.position }}</span>
           </td>
-          <td class="cell-stat">{{ player.ppg }}</td>
-          <td class="cell-stat">{{ player.apg }}</td>
-          <td class="cell-stat">{{ player.rpg }}</td>
-          <td class="cell-score">{{ player.fantasyScore }}</td>
+
+          <!-- NBA stat cells -->
+          <ng-container *ngIf="sport === 'nba'">
+            <td class="cell-stat">{{ player.ppg ?? '-' }}</td>
+            <td class="cell-stat">{{ player.apg ?? '-' }}</td>
+            <td class="cell-stat">{{ player.rpg ?? '-' }}</td>
+          </ng-container>
+
+          <!-- NFL stat cell -->
+          <ng-container *ngIf="sport === 'nfl'">
+            <td class="cell-stat">{{ player.fantasyScore | number:'1.0-0' }}</td>
+          </ng-container>
+
+          <td class="cell-score">{{ player.fantasyScore | number:'1.1-1' }}</td>
           <td class="cell-action">
             <button
               class="draft-btn"
-              (click)="selectPlayer(player)"
+              (click)="selectPlayer(player); $event.stopPropagation()"
               [disabled]="!isUserTurn || makingPick"
               [class.active]="isUserTurn && !makingPick">
               <span>{{ makingPick ? 'Drafting...' : 'Draft' }}</span>

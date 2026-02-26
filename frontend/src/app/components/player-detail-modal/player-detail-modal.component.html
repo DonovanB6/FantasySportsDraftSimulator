@@ -1,0 +1,252 @@
+<div class="modal-backdrop" (click)="onBackdropClick($event)" *ngIf="player">
+  <div class="modal-panel" role="dialog" aria-modal="true">
+
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <div class="modal-player-info">
+        <div class="modal-player-identity">
+          <h2 class="modal-player-name">{{ player.name }}</h2>
+          <div class="modal-player-meta">
+            <span class="pos-badge pos-badge--lg">{{ player.position }}</span>
+            <span class="modal-team">{{ player.teamName }}</span>
+          </div>
+        </div>
+      </div>
+      <button class="modal-close-btn" (click)="close.emit()" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="modal-body">
+
+      <!-- NBA Layout -->
+      <ng-container *ngIf="sport === 'nba'">
+        <div class="stats-grid">
+
+          <!-- Per Game Stats -->
+          <div class="stats-section">
+            <h3 class="stats-section__title">Per Game Stats</h3>
+            <div class="stat-rows">
+              <div class="stat-row">
+                <span class="stat-label">Points</span>
+                <span class="stat-value">{{ player.ppg ?? '—' }}</span>
+              </div>
+              <div class="stat-row">
+                <span class="stat-label">Rebounds</span>
+                <span class="stat-value">{{ player.rpg ?? '—' }}</span>
+              </div>
+              <div class="stat-row">
+                <span class="stat-label">Assists</span>
+                <span class="stat-value">{{ player.apg ?? '—' }}</span>
+              </div>
+              <div class="stat-row">
+                <span class="stat-label">Steals</span>
+                <span class="stat-value">{{ player.spg ?? '—' }}</span>
+              </div>
+              <div class="stat-row">
+                <span class="stat-label">Blocks</span>
+                <span class="stat-value">{{ player.bpg ?? '—' }}</span>
+              </div>
+              <div class="stat-row">
+                <span class="stat-label">Turnovers</span>
+                <span class="stat-value">{{ player.tpg ?? '—' }}</span>
+              </div>
+              <div class="stat-row">
+                <span class="stat-label">3PM</span>
+                <span class="stat-value">{{ player.tpm ?? '—' }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fantasy Breakdown -->
+          <div class="stats-section">
+            <h3 class="stats-section__title">Fantasy Breakdown</h3>
+            <div class="breakdown-rows">
+              <div class="breakdown-row">
+                <span class="breakdown-formula">PTS × 1.0</span>
+                <span class="breakdown-value">{{ nbaPtsContrib | number:'1.1-1' }}</span>
+              </div>
+              <div class="breakdown-row">
+                <span class="breakdown-formula">REB × 1.2</span>
+                <span class="breakdown-value">{{ nbaRebContrib | number:'1.1-1' }}</span>
+              </div>
+              <div class="breakdown-row">
+                <span class="breakdown-formula">AST × 1.5</span>
+                <span class="breakdown-value">{{ nbaAstContrib | number:'1.1-1' }}</span>
+              </div>
+              <div class="breakdown-row">
+                <span class="breakdown-formula">STL × 3.0</span>
+                <span class="breakdown-value">{{ nbaStlContrib | number:'1.1-1' }}</span>
+              </div>
+              <div class="breakdown-row">
+                <span class="breakdown-formula">BLK × 3.0</span>
+                <span class="breakdown-value">{{ nbaBlkContrib | number:'1.1-1' }}</span>
+              </div>
+              <div class="breakdown-row" [class.breakdown-row--negative]="nbaTovContrib < 0">
+                <span class="breakdown-formula">TOV × −1.0</span>
+                <span class="breakdown-value">{{ nbaTovContrib | number:'1.1-1' }}</span>
+              </div>
+              <div class="breakdown-row">
+                <span class="breakdown-formula">3PM × 0.5</span>
+                <span class="breakdown-value">{{ nba3pmContrib | number:'1.1-1' }}</span>
+              </div>
+              <div class="breakdown-row breakdown-row--bonus" *ngIf="nbaDdBonus > 0">
+                <span class="breakdown-formula">DD/TD Bonus</span>
+                <span class="breakdown-value">+{{ nbaDdBonus | number:'1.1-1' }}</span>
+              </div>
+              <div class="breakdown-row breakdown-row--total">
+                <span class="breakdown-formula">Total / game</span>
+                <span class="breakdown-value breakdown-value--total">{{ player.fantasyScore | number:'1.2-2' }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+
+      <!-- NFL Layout -->
+      <ng-container *ngIf="sport === 'nfl'">
+        <div class="stats-grid">
+
+          <!-- NFL Per-Season Stats -->
+          <div class="stats-section">
+            <h3 class="stats-section__title">2025 Season Stats</h3>
+            <div class="stat-rows">
+
+              <!-- QB -->
+              <ng-container *ngIf="isQB">
+                <div class="stat-row" *ngIf="nflStats['passingYards'] !== undefined">
+                  <span class="stat-label">Passing Yards</span>
+                  <span class="stat-value">{{ nflStats['passingYards'] | number:'1.0-0' }}</span>
+                </div>
+                <div class="stat-row" *ngIf="nflStats['passingTDs'] !== undefined">
+                  <span class="stat-label">Passing TDs</span>
+                  <span class="stat-value">{{ nflStats['passingTDs'] }}</span>
+                </div>
+                <div class="stat-row" *ngIf="nflStats['passingInterceptions'] !== undefined">
+                  <span class="stat-label">Interceptions</span>
+                  <span class="stat-value stat-value--negative">{{ nflStats['passingInterceptions'] }}</span>
+                </div>
+                <div class="stat-row" *ngIf="nflStats['rushingYards'] !== undefined">
+                  <span class="stat-label">Rush Yards</span>
+                  <span class="stat-value">{{ nflStats['rushingYards'] | number:'1.0-0' }}</span>
+                </div>
+                <div class="stat-row" *ngIf="nflStats['rushingTDs'] !== undefined">
+                  <span class="stat-label">Rush TDs</span>
+                  <span class="stat-value">{{ nflStats['rushingTDs'] }}</span>
+                </div>
+              </ng-container>
+
+              <!-- RB -->
+              <ng-container *ngIf="isRB">
+                <div class="stat-row" *ngIf="nflStats['rushingYards'] !== undefined">
+                  <span class="stat-label">Rush Yards</span>
+                  <span class="stat-value">{{ nflStats['rushingYards'] | number:'1.0-0' }}</span>
+                </div>
+                <div class="stat-row" *ngIf="nflStats['rushingTDs'] !== undefined">
+                  <span class="stat-label">Rush TDs</span>
+                  <span class="stat-value">{{ nflStats['rushingTDs'] }}</span>
+                </div>
+                <div class="stat-row" *ngIf="nflStats['receptions'] !== undefined">
+                  <span class="stat-label">Receptions</span>
+                  <span class="stat-value">{{ nflStats['receptions'] }}</span>
+                </div>
+                <div class="stat-row" *ngIf="nflStats['receivingYards'] !== undefined">
+                  <span class="stat-label">Rec Yards</span>
+                  <span class="stat-value">{{ nflStats['receivingYards'] | number:'1.0-0' }}</span>
+                </div>
+                <div class="stat-row" *ngIf="nflStats['receivingTDs'] !== undefined">
+                  <span class="stat-label">Rec TDs</span>
+                  <span class="stat-value">{{ nflStats['receivingTDs'] }}</span>
+                </div>
+              </ng-container>
+
+              <!-- WR / TE -->
+              <ng-container *ngIf="isWR || isTE">
+                <div class="stat-row" *ngIf="nflStats['receptions'] !== undefined">
+                  <span class="stat-label">Receptions</span>
+                  <span class="stat-value">{{ nflStats['receptions'] }}</span>
+                </div>
+                <div class="stat-row" *ngIf="nflStats['receivingYards'] !== undefined">
+                  <span class="stat-label">Rec Yards</span>
+                  <span class="stat-value">{{ nflStats['receivingYards'] | number:'1.0-0' }}</span>
+                </div>
+                <div class="stat-row" *ngIf="nflStats['receivingTDs'] !== undefined">
+                  <span class="stat-label">Rec TDs</span>
+                  <span class="stat-value">{{ nflStats['receivingTDs'] }}</span>
+                </div>
+                <div class="stat-row" *ngIf="nflStats['rushingYards'] !== undefined && nflStats['rushingYards'] > 0">
+                  <span class="stat-label">Rush Yards</span>
+                  <span class="stat-value">{{ nflStats['rushingYards'] | number:'1.0-0' }}</span>
+                </div>
+              </ng-container>
+
+              <!-- K -->
+              <ng-container *ngIf="isK">
+                <div class="stat-row" *ngIf="nflStats['fieldGoalsMade'] !== undefined">
+                  <span class="stat-label">FG Made</span>
+                  <span class="stat-value">{{ nflStats['fieldGoalsMade'] }}</span>
+                </div>
+                <div class="stat-row" *ngIf="nflStats['fieldGoalsAttempted'] !== undefined">
+                  <span class="stat-label">FG Att</span>
+                  <span class="stat-value">{{ nflStats['fieldGoalsAttempted'] }}</span>
+                </div>
+                <div class="stat-row" *ngIf="nflStats['extraPointsMade'] !== undefined">
+                  <span class="stat-label">Extra Points</span>
+                  <span class="stat-value">{{ nflStats['extraPointsMade'] }}</span>
+                </div>
+              </ng-container>
+
+              <!-- DEF -->
+              <ng-container *ngIf="isDEF">
+                <div class="stat-row" *ngIf="nflStats['sacks'] !== undefined">
+                  <span class="stat-label">Sacks</span>
+                  <span class="stat-value">{{ nflStats['sacks'] }}</span>
+                </div>
+                <div class="stat-row" *ngIf="nflStats['defInterceptions'] !== undefined">
+                  <span class="stat-label">Interceptions</span>
+                  <span class="stat-value">{{ nflStats['defInterceptions'] }}</span>
+                </div>
+                <div class="stat-row" *ngIf="nflStats['fumbleRecoveries'] !== undefined">
+                  <span class="stat-label">Fumbles Rec.</span>
+                  <span class="stat-value">{{ nflStats['fumbleRecoveries'] }}</span>
+                </div>
+                <div class="stat-row" *ngIf="nflStats['defTDs'] !== undefined">
+                  <span class="stat-label">Defensive TDs</span>
+                  <span class="stat-value">{{ nflStats['defTDs'] }}</span>
+                </div>
+                <div class="stat-row" *ngIf="nflStats['safeties'] !== undefined">
+                  <span class="stat-label">Safeties</span>
+                  <span class="stat-value">{{ nflStats['safeties'] }}</span>
+                </div>
+                <div class="stat-row" *ngIf="nflStats['pointsAllowedTotal'] !== undefined">
+                  <span class="stat-label">Pts Allowed</span>
+                  <span class="stat-value">{{ nflStats['pointsAllowedTotal'] | number:'1.0-0' }}</span>
+                </div>
+                <div class="stat-row" *ngIf="nflStats['pointsAllowedPerGame'] !== undefined">
+                  <span class="stat-label">Pts/Game</span>
+                  <span class="stat-value">{{ nflStats['pointsAllowedPerGame'] | number:'1.1-1' }}</span>
+                </div>
+              </ng-container>
+            </div>
+          </div>
+
+          <!-- NFL Fantasy Total -->
+          <div class="stats-section">
+            <h3 class="stats-section__title">PPR Fantasy Score</h3>
+            <div class="nfl-score-display">
+              <span class="nfl-score-value">{{ player.fantasyScore | number:'1.1-1' }}</span>
+              <span class="nfl-score-label">2025 Season Total</span>
+            </div>
+            <p class="nfl-score-note">
+              Based on PPR scoring: 1 pt/reception, 1 pt/10 rushing/receiving yards, 6 pts/TD, 4 pts/passing TD.
+            </p>
+          </div>
+        </div>
+      </ng-container>
+
+    </div>
+  </div>
+</div>

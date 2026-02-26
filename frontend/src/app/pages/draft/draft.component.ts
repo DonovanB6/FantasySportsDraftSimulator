@@ -9,6 +9,7 @@ import { PlayerListComponent } from '../../components/player-list/player-list.co
 import { DraftBoardComponent } from '../../components/draft-board/draft-board.component';
 import { TeamRosterComponent } from '../../components/team-roster/team-roster.component';
 import { DraftTickerComponent } from '../../components/draft-ticker/draft-ticker.component';
+import { PlayerDetailModalComponent } from '../../components/player-detail-modal/player-detail-modal.component';
 
 @Component({
   selector: 'app-draft',
@@ -19,7 +20,8 @@ import { DraftTickerComponent } from '../../components/draft-ticker/draft-ticker
     PlayerListComponent,
     DraftBoardComponent,
     TeamRosterComponent,
-    DraftTickerComponent
+    DraftTickerComponent,
+    PlayerDetailModalComponent
   ],
   templateUrl: './draft.component.html',
   styleUrl: './draft.component.scss'
@@ -32,6 +34,7 @@ export class DraftComponent implements OnInit, OnDestroy {
   makingPick = false;
   aiPicking = false;
   timeRemaining = 120;
+  selectedPlayerForDetail: Player | null = null;
 
   private timerInterval: ReturnType<typeof setInterval> | null = null;
   private readonly AI_PICK_DELAY_MIN = 1500; // 1.5 seconds
@@ -211,6 +214,18 @@ export class DraftComponent implements OnInit, OnDestroy {
     setTimeout(() => {
       this.router.navigate(['/results', draftId], { replaceUrl: true });
     }, 500);
+  }
+
+  get sport(): 'nba' | 'nfl' {
+    return this.draft?.settings.sport ?? 'nba';
+  }
+
+  onPlayerDetail(player: Player): void {
+    this.selectedPlayerForDetail = player;
+  }
+
+  closePlayerDetail(): void {
+    this.selectedPlayerForDetail = null;
   }
 
   onPlayerSelect(player: Player): void {

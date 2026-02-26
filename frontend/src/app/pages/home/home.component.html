@@ -2,13 +2,13 @@
   <!-- Hero Section -->
   <header class="hero">
     <div class="hero__content">
-      <span class="hero__eyebrow">Fantasy Basketball</span>
+      <span class="hero__eyebrow">Fantasy Sports</span>
       <h1 class="hero__title display">
         <span class="hero__title-line">Draft</span>
         <span class="hero__title-line hero__title-line--accent">Simulator</span>
       </h1>
       <p class="hero__subtitle">
-        Compete against 3 AI opponents in a 13-round snake draft.
+        Compete against 3 AI opponents in a snake draft.
         Build your championship roster.
       </p>
     </div>
@@ -27,11 +27,34 @@
         </div>
         <div>
           <h2 class="draft-launcher__title">Start New Draft</h2>
-          <p class="draft-launcher__desc">Choose your position and enter the arena</p>
+          <p class="draft-launcher__desc">Choose your sport, position, and enter the arena</p>
         </div>
       </div>
 
       <div class="draft-launcher__form">
+        <!-- Sport Toggle -->
+        <div class="sport-selector">
+          <label class="sport-selector__label">Sport</label>
+          <div class="sport-toggle">
+            <button
+              class="sport-btn"
+              [class.sport-btn--active]="selectedSport === 'nba'"
+              (click)="selectedSport = 'nba'">
+              <span class="sport-btn__icon">🏀</span>
+              <span class="sport-btn__label">NBA</span>
+              <span class="sport-btn__detail">13 Rounds</span>
+            </button>
+            <button
+              class="sport-btn"
+              [class.sport-btn--active]="selectedSport === 'nfl'"
+              (click)="selectedSport = 'nfl'">
+              <span class="sport-btn__icon">🏈</span>
+              <span class="sport-btn__label">NFL</span>
+              <span class="sport-btn__detail">15 Rounds · PPR</span>
+            </button>
+          </div>
+        </div>
+
         <div class="position-selector">
           <label class="position-selector__label">Draft Position</label>
           <div class="position-selector__options">
@@ -65,13 +88,29 @@
   <section class="section saved-drafts" *ngIf="drafts.length > 0">
     <div class="section__header">
       <h2 class="section__title">Your Drafts</h2>
-      <span class="section__count">{{ drafts.length }}</span>
+      <div class="section__header-right">
+        <div class="saved-sport-toggle">
+          <button
+            class="saved-sport-btn"
+            [class.saved-sport-btn--active]="selectedSport === 'nba'"
+            (click)="selectedSport = 'nba'">
+            🏀 NBA
+          </button>
+          <button
+            class="saved-sport-btn"
+            [class.saved-sport-btn--active]="selectedSport === 'nfl'"
+            (click)="selectedSport = 'nfl'">
+            🏈 NFL
+          </button>
+        </div>
+        <span class="section__count">{{ filteredDrafts.length }}</span>
+      </div>
     </div>
 
-    <div class="drafts-grid">
+    <div class="drafts-grid" *ngIf="filteredDrafts.length > 0; else noDrafts">
       <article
         class="draft-card glass-card"
-        *ngFor="let draft of drafts; let i = index"
+        *ngFor="let draft of filteredDrafts; let i = index"
         [style.animation-delay]="(i * 50) + 'ms'"
         (click)="draft.status === 'completed' ? viewResults(draft.id) : resumeDraft(draft.id)">
 
@@ -83,16 +122,19 @@
             <span class="draft-card__badge" [class.draft-card__badge--completed]="draft.status === 'completed'">
               {{ draft.status === 'completed' ? 'Complete' : 'In Progress' }}
             </span>
+            <span class="draft-card__sport-badge draft-card__sport-badge--{{ draft.sport || 'nba' }}">
+              {{ (draft.sport || 'nba') === 'nfl' ? '🏈 NFL' : '🏀 NBA' }}
+            </span>
           </div>
 
           <div class="draft-card__progress" *ngIf="draft.status !== 'completed'">
             <div class="draft-card__progress-bar">
               <div
                 class="draft-card__progress-fill"
-                [style.width]="(draft.currentPick / 52 * 100) + '%'">
+                [style.width]="getDraftProgressPct(draft) + '%'">
               </div>
             </div>
-            <span class="draft-card__progress-text">Pick {{ draft.currentPick }} of 52</span>
+            <span class="draft-card__progress-text">{{ getDraftProgressText(draft) }}</span>
           </div>
 
           <div class="draft-card__result" *ngIf="draft.status === 'completed'">
@@ -119,6 +161,12 @@
         </div>
       </article>
     </div>
+
+    <ng-template #noDrafts>
+      <div class="no-drafts">
+        <p class="no-drafts__text">No {{ selectedSport.toUpperCase() }} drafts yet. Start one above!</p>
+      </div>
+    </ng-template>
   </section>
 
   <!-- How It Works Section -->

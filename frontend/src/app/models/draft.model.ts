@@ -4,6 +4,7 @@ export interface DraftSettings {
   numTeams: number;
   rosterSize: number;
   userTeamIndex: number;
+  sport: 'nba' | 'nfl';
 }
 
 export interface DraftPick {
@@ -38,4 +39,6 @@ export interface DraftSummary {
   status: string;
   createdAt: string;
   currentPick: number;
+  sport: 'nba' | 'nfl';
+  totalPicks: number;
 }
