@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TeamRoster } from '../../models/team.model';
 
@@ -6,6 +6,7 @@ import { TeamRoster } from '../../models/team.model';
   selector: 'app-draft-ticker',
   standalone: true,
   imports: [CommonModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './draft-ticker.component.html',
   styleUrl: './draft-ticker.component.scss'
 })

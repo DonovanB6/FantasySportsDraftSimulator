@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DraftPick } from '../../models/draft.model';
 import { TeamRoster } from '../../models/team.model';
@@ -7,6 +7,7 @@ import { TeamRoster } from '../../models/team.model';
   selector: 'app-draft-board',
   standalone: true,
   imports: [CommonModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './draft-board.component.html',
   styleUrl: './draft-board.component.scss'
 })
