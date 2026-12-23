@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -21,6 +21,7 @@ import { DraftTickerComponent } from '../../components/draft-ticker/draft-ticker
     TeamRosterComponent,
     DraftTickerComponent
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './draft.component.html',
   styleUrl: './draft.component.scss'
 })

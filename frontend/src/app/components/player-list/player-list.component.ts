@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Player, Position } from '../../models/player.model';
@@ -7,6 +7,7 @@ import { Player, Position } from '../../models/player.model';
   selector: 'app-player-list',
   standalone: true,
   imports: [CommonModule, FormsModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './player-list.component.html',
   styleUrl: './player-list.component.scss'
 })

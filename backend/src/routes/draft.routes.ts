@@ -13,6 +13,17 @@ import { getAvailablePlayers } from '../services/player.service';
 
 const router = Router();
 
+const DRAFT_ID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+
+// The id becomes a file name, so anything but a UUID (such as an encoded "../") is refused.
+router.param('id', (_req, res, next, id: string) => {
+  if (!DRAFT_ID.test(id)) {
+    res.status(404).json({ error: 'Draft not found' });
+    return;
+  }
+  next();
+});
+
 router.get('/', (_req: Request, res: Response) => {
   const drafts = listDrafts();
   res.json(drafts);

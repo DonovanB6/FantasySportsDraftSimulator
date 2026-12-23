@@ -5,6 +5,15 @@ const draft_service_1 = require("../services/draft.service");
 const ai_service_1 = require("../services/ai.service");
 const player_service_1 = require("../services/player.service");
 const router = (0, express_1.Router)();
+const DRAFT_ID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+// The id becomes a file name, so anything but a UUID (such as an encoded "../") is refused.
+router.param('id', (_req, res, next, id) => {
+    if (!DRAFT_ID.test(id)) {
+        res.status(404).json({ error: 'Draft not found' });
+        return;
+    }
+    next();
+});
 router.get('/', (_req, res) => {
     const drafts = (0, draft_service_1.listDrafts)();
     res.json(drafts);

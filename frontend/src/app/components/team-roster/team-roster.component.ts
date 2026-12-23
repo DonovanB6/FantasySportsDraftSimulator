@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TeamRoster, RosterSlot } from '../../models/team.model';
 
@@ -6,6 +6,7 @@ import { TeamRoster, RosterSlot } from '../../models/team.model';
   selector: 'app-team-roster',
   standalone: true,
   imports: [CommonModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './team-roster.component.html',
   styleUrl: './team-roster.component.scss'
 })
