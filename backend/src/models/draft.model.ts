@@ -1,9 +1,11 @@
 import { TeamRoster } from './team.model';
+import { Sport } from '../config/sport.config';
 
 export interface DraftSettings {
   numTeams: number;
   rosterSize: number;
   userTeamIndex: number;
+  sport: Sport;
 }
 
 export interface DraftPick {

@@ -4,13 +4,13 @@ import { v4 as uuidv4 } from 'uuid';
 import {
   DraftState,
   DraftSettings,
-  DraftPick,
   generateSnakeDraftOrder,
   initializePicks,
 } from '../models/draft.model';
-import { TeamRoster, createEmptyRoster, ALL_SLOTS, STARTING_SLOTS, canFillSlot, RosterSlot } from '../models/team.model';
-import { Player, Position } from '../models/player.model';
-import { getPlayerById } from './player.service';
+import { TeamRoster, createEmptyRoster, canFillSlot, RosterSlot } from '../models/team.model';
+import { Player } from '../models/player.model';
+import { getPlayerById, getNFLPlayerById } from './player.service';
+import { Sport, SPORT_CONFIGS } from '../config/sport.config';
 
 const DRAFTS_DIR = path.join(__dirname, '..', 'data', 'drafts');
 
@@ -20,13 +20,16 @@ function ensureDraftsDir(): void {
   }
 }
 
-export function createDraft(userTeamIndex: number = 0): DraftState {
+export function createDraft(userTeamIndex: number = 0, sport: Sport = 'nba'): DraftState {
   ensureDraftsDir();
+
+  const sportConfig = SPORT_CONFIGS[sport];
 
   const settings: DraftSettings = {
     numTeams: 4,
-    rosterSize: 13,
+    rosterSize: sportConfig.rounds,
     userTeamIndex,
+    sport,
   };
 
   const draftOrder = generateSnakeDraftOrder(settings.numTeams, settings.rosterSize);
@@ -34,7 +37,7 @@ export function createDraft(userTeamIndex: number = 0): DraftState {
 
   const teams: TeamRoster[] = [];
   for (let i = 0; i < settings.numTeams; i++) {
-    teams.push(createEmptyRoster(i, i === userTeamIndex));
+    teams.push(createEmptyRoster(i, i === userTeamIndex, sportConfig.allSlots));
   }
 
   const draft: DraftState = {
@@ -78,7 +81,7 @@ export function deleteDraft(id: string): boolean {
   return false;
 }
 
-export function listDrafts(): { id: string; status: string; createdAt: string; currentPick: number }[] {
+export function listDrafts(): { id: string; status: string; createdAt: string; currentPick: number; sport: Sport; totalPicks: number }[] {
   ensureDraftsDir();
   const files = fs.readdirSync(DRAFTS_DIR).filter(f => f.endsWith('.json'));
   return files.map(f => {
@@ -88,6 +91,8 @@ export function listDrafts(): { id: string; status: string; createdAt: string; c
       status: draft.status,
       createdAt: draft.createdAt,
       currentPick: draft.currentPick,
+      sport: draft.settings.sport || 'nba',
+      totalPicks: draft.picks.length,
     };
   });
 }
@@ -113,15 +118,20 @@ export function makePick(draft: DraftState, playerId: string): DraftState {
     throw new Error('Player has already been drafted');
   }
 
-  const player = getPlayerById(playerId);
+  const sport = draft.settings.sport || 'nba';
+  const player = sport === 'nfl' ? getNFLPlayerById(playerId) : getPlayerById(playerId);
   if (!player) {
     throw new Error('Player not found');
   }
 
   const currentTeamIndex = getCurrentTeamIndex(draft);
   const team = draft.teams[currentTeamIndex];
+  if (!team) {
+    throw new Error(`Invalid draft state: no team at index ${currentTeamIndex}`);
+  }
 
-  const slot = findBestSlotForPlayer(team, player.position);
+  const sportConfig = SPORT_CONFIGS[sport];
+  const slot = findBestSlotForPlayer(team, player.position, sportConfig.slotEligibility, sportConfig.allSlots);
   if (!slot) {
     throw new Error('No valid roster slot for this player');
   }
@@ -153,25 +163,23 @@ export function makePick(draft: DraftState, playerId: string): DraftState {
   return draft;
 }
 
-export function findBestSlotForPlayer(team: TeamRoster, position: Position): RosterSlot | null {
-  const slotPriority: RosterSlot[] = [
-    'PG', 'SG', 'SF', 'PF', 'C',
-    'G', 'F', 'UTIL',
-    'BE1', 'BE2', 'BE3', 'BE4', 'BE5',
-  ];
-
+export function findBestSlotForPlayer(
+  team: TeamRoster,
+  position: string,
+  eligibilityMap: Record<string, string[]>,
+  slotPriority: string[]
+): RosterSlot | null {
   for (const slot of slotPriority) {
     const spot = team.roster.find(r => r.slot === slot);
-    if (spot && spot.playerId === null && canFillSlot(slot, position)) {
+    if (spot && spot.playerId === null && canFillSlot(slot, position, eligibilityMap)) {
       return slot;
     }
   }
-
   return null;
 }
 
-export function getUnfilledStartingSlots(team: TeamRoster): RosterSlot[] {
-  return STARTING_SLOTS.filter(slot => {
+export function getUnfilledStartingSlots(team: TeamRoster, startingSlots: string[]): RosterSlot[] {
+  return startingSlots.filter(slot => {
     const spot = team.roster.find(r => r.slot === slot);
     return spot && spot.playerId === null;
   });

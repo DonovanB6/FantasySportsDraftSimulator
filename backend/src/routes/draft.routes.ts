@@ -8,8 +8,9 @@ import {
   isUserTurn,
   getCurrentTeamIndex,
 } from '../services/draft.service';
-import { executeAIPick, executeAllAIPicks } from '../services/ai.service';
-import { getAvailablePlayers } from '../services/player.service';
+import { executeAIPick } from '../services/ai.service';
+import { getAvailablePlayers, getAvailableNFLPlayers } from '../services/player.service';
+import { Sport } from '../config/sport.config';
 
 const router = Router();
 
@@ -31,7 +32,8 @@ router.get('/', (_req: Request, res: Response) => {
 
 router.post('/new', (req: Request, res: Response) => {
   const userTeamIndex = req.body.userTeamIndex ?? 0;
-  const draft = createDraft(userTeamIndex);
+  const sport: Sport = req.body.sport === 'nfl' ? 'nfl' : 'nba';
+  const draft = createDraft(userTeamIndex, sport);
   // Don't auto-execute AI picks - let frontend control the pacing
   res.json(draft);
 });
@@ -60,7 +62,10 @@ router.get('/:id/available', (req: Request, res: Response) => {
     res.status(404).json({ error: 'Draft not found' });
     return;
   }
-  const availablePlayers = getAvailablePlayers(draft.draftedPlayerIds);
+  const sport = draft.settings.sport || 'nba';
+  const availablePlayers = sport === 'nfl'
+    ? getAvailableNFLPlayers(draft.draftedPlayerIds)
+    : getAvailablePlayers(draft.draftedPlayerIds);
   res.json(availablePlayers);
 });
 

@@ -133,8 +133,13 @@ th {
   }
 
   &.col-stat,
+  &.col-stat-wide,
   &.col-score {
     text-align: right;
+  }
+
+  &.col-stat-wide {
+    width: 90px;
   }
 
   &.col-action {
@@ -157,6 +162,10 @@ th {
   &:hover {
     background: rgba(0, 212, 255, 0.08);
   }
+
+  &--selectable {
+    cursor: pointer;
+  }
 }
 
 td {
@@ -175,10 +184,23 @@ td {
   gap: 2px;
 }
 
-.player-name {
+.player-name-btn {
   font-weight: 500;
-  color: var(--color-text-primary);
+  color: var(--color-cyan);
   font-size: 0.875rem;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: text-decoration-color var(--transition-fast), color var(--transition-fast);
+
+  &:hover {
+    color: var(--color-text-primary);
+    text-decoration-color: var(--color-cyan);
+  }
 }
 
 .player-team {

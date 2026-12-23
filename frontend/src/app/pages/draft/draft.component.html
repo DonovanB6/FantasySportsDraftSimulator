@@ -12,7 +12,7 @@
 
     <div class="draft-header__center">
       <div class="draft-header__title">
-        <span class="draft-header__label">Live Draft</span>
+        <span class="draft-header__label">{{ sport === 'nfl' ? '🏈 NFL' : '🏀 NBA' }} Live Draft</span>
         <h1 class="draft-header__round display">Round {{ currentRound }}</h1>
       </div>
     </div>
@@ -58,7 +58,9 @@
           [players]="availablePlayers"
           [isUserTurn]="isUserTurn"
           [makingPick]="makingPick"
-          (playerSelected)="onPlayerSelect($event)">
+          [sport]="sport"
+          (playerSelected)="onPlayerSelect($event)"
+          (playerDetailRequested)="onPlayerDetail($event)">
         </app-player-list>
       </div>
     </main>
@@ -78,6 +80,14 @@
     </aside>
   </div>
 </div>
+
+<!-- Player Detail Modal -->
+<app-player-detail-modal
+  *ngIf="selectedPlayerForDetail"
+  [player]="selectedPlayerForDetail"
+  [sport]="sport"
+  (close)="closePlayerDetail()">
+</app-player-detail-modal>
 
 <!-- Loading State -->
 <div class="state-screen" *ngIf="loading">

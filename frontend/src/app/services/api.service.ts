@@ -13,8 +13,8 @@ export class ApiService {
   constructor(private http: HttpClient) {}
 
   // Player endpoints
-  getPlayers(): Observable<Player[]> {
-    return this.http.get<Player[]>(`${this.baseUrl}/players`);
+  getPlayers(sport: 'nba' | 'nfl' = 'nba'): Observable<Player[]> {
+    return this.http.get<Player[]>(`${this.baseUrl}/players?sport=${sport}`);
   }
 
   getAvailablePlayers(draftId: string): Observable<Player[]> {
@@ -26,8 +26,8 @@ export class ApiService {
     return this.http.get<DraftSummary[]>(`${this.baseUrl}/drafts`);
   }
 
-  createDraft(userTeamIndex: number): Observable<DraftState> {
-    return this.http.post<DraftState>(`${this.baseUrl}/draft/new`, { userTeamIndex });
+  createDraft(userTeamIndex: number, sport: 'nba' | 'nfl' = 'nba'): Observable<DraftState> {
+    return this.http.post<DraftState>(`${this.baseUrl}/draft/new`, { userTeamIndex, sport });
   }
 
   getDraft(id: string): Observable<DraftState> {
